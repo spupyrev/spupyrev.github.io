@@ -130,3 +130,19 @@ figure figcaption{
 @media (max-width: 800px){
   .figures-2{ grid-template-columns: 1fr; }
 }
+
+ol.ol-numbered{
+  padding-left: 1.5em;
+  counter-reset: q;
+}
+
+ol.ol-numbered > li{
+  list-style: none;
+  counter-increment: q;
+  margin-bottom: 12px;
+}
+
+ol.ol-numbered > li::before{
+  content: var(--prefix, "Q") counter(q) ". ";
+  font-weight: 600;
+}
