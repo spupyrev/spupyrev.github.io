@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Problems in Linear Graph Layouts</title>
+  <meta name="description" content="A collection of open problems in linear graph layouts, including stack, queue, mixed, track, and directed layouts.">
+  <link rel="icon" href="static/img/favicon.ico">
+  <link href="static/css/bootstrap.css" rel="stylesheet">
+  <link href="static/css/custom.css" rel="stylesheet">
+</head>
+<body>
+<main role="main" class="container layout-open">
+  <div class="p-1 bg-dark text-white text-center" id="naslov">
+    <h1>Open Problems in Linear Graph Layouts</h1>
+    <div style="color:rgba(255, 255, 255, 0.8); text-align:right">Last updated: 2026-07-21</div>
+  </div>
+  <br>
+  <p>See also the <a href="linearlayouts.html">collection of known bounds and results on linear layouts</a>.</p>
+  <nav aria-label="Sections">
+    <ol>
+      <li><a href="#stack-numbers">Stack Numbers</a></li>
+      <li><a href="#queue-numbers">Queue Numbers</a></li>
+      <li><a href="#stack-vs-queue">Stack Versus Queue and Mixed Layouts</a></li>
+      <li><a href="#local-union-forest-dispersable">Local, Union, Forest, and Dispersable Layouts</a></li>
+      <li><a href="#track-layouts">Track Layouts</a></li>
+      <li><a href="#directed-layouts-posets">Directed and Upward Linear Layouts</a></li>
+      <li><a href="#extended-layout-models">Extended Layout Models</a></li>
+      <li><a href="#complexity-recognition">Complexity and Recognition</a></li>
+      <li><a href="#algorithms">Algorithms and Parameterized Complexity</a></li>
+      <li><a href="#coloring">Coloring</a></li>
+    </ol>
+  </nav>
+
+  <section id="definitions" class="definitions">
+    <h3>Notation</h3>
+    <p>All graphs are finite and simple unless stated otherwise.</p>
+    <dl>
+      <dt>Linear order and edge patterns</dt><dd>Write <em>u</em>≺<em>v</em> when vertex <em>u</em> precedes vertex <em>v</em>. Independent edges <em>uv</em> and <em>xy</em> <strong>cross</strong> if their endpoints alternate, for example <em>u</em>≺<em>x</em>≺<em>v</em>≺<em>y</em>; they <strong>nest</strong> if one interval contains the other, for example <em>u</em>≺<em>x</em>≺<em>y</em>≺<em>v</em>.</dd>
+      <dt>Stack, queue, and mixed layouts</dt><dd>A <em>k</em>-stack layout is a vertex order and a partition of the edges into <em>k</em> noncrossing sets. A <em>k</em>-queue layout replaces “noncrossing” by “nonnesting.” The minimum values are the <strong>stack number</strong> sn(<em>G</em>) (also book thickness) and <strong>queue number</strong> qn(<em>G</em>). An (<em>s</em>,<em>q</em>)-mixed layout partitions the edges into <em>s</em> stacks and <em>q</em> queues with one common vertex order. The <strong>mixed page number</strong> mpn(<em>G</em>) is the minimum total <em>s</em>+<em>q</em>. A layout is <strong>separated</strong> for a bipartite graph if the two partite sets occur in separate intervals of the order.</dd>
+      <dt>Additional notation</dt><dd><em>K</em><sub><em>m</em>,<em>n</em></sub> is complete bipartite, Δ is maximum degree, and tw and td are treewidth and treedepth. In the strong product <em>G</em>⊠<em>H</em>, two distinct vertex pairs are adjacent when their coordinates are equal or adjacent in both factors; in the Cartesian product <em>G</em>□<em>H</em>, they are adjacent when exactly one coordinate changes along an edge. A <em>k</em>-tree starts with <em>K</em><sub><em>k</em>+1</sub> and repeatedly adds a vertex adjacent to an existing <em>k</em>-clique.</dd>
+    </dl>
+  </section>
+
+  <section id="stack-numbers">
+    <h3>Stack Numbers</h3>
+
+    <article class="problem" id="stack-number-of-complete-bipartite-graphs"><p class="problem-heading"><strong>STACK NUMBER OF COMPLETE BIPARTITE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine sn(<em>K</em><sub><em>m</em>,<em>n</em></sub>) for all <em>m</em>,<em>n</em>; in particular, determine the asymptotic leading constant of sn(<em>K</em><sub><em>n</em>,<em>n</em></sub>)/<em>n</em>.</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Bernhart and Kainen, <a href="https://doi.org/10.1016/0095-8956(79)90021-2">The Book Thickness of a Graph</a> (1979).</li>
+        <li>Muder, Weaver, and West, <a href="https://doi.org/10.1002/jgt.3190120403">Pagenumber of Complete Bipartite Graphs</a> (1988, introduction).</li>
+        <li>Enomoto, Nakamigawa, and Ota, <a href="https://doi.org/10.1006/jctb.1997.1773">On the Pagenumber of Complete Bipartite Graphs</a> (1997).</li>
+        <li>West, <a href="https://dwest.web.illinois.edu/regs/quack.html">Quack Number: Queue/Stack Decomposition</a> (REGS 2010, comments following Question 2).</li>
+        <li>Sperfeld, <a href="https://doi.org/10.1016/j.disc.2013.04.028">On the Page Number of Complete Odd-Partite Graphs</a> (2013, Section 1).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>For the balanced case, sn(<em>K</em><sub><em>n</em>,<em>n</em></sub>)≥⌈<em>n</em>/2⌉.</li>
+        <li>Enomoto, Nakamigawa, and Ota proved sn(<em>K</em><sub><em>n</em>,<em>n</em></sub>)≤⌊2<em>n</em>/3⌋+1.</li>
+        <li>For <em>g</em>(<em>n</em>):=min{<em>m</em>:sn(<em>K</em><sub><em>m</em>,<em>n</em></sub>)=<em>n</em>}, Enomoto, Nakamigawa, and Ota proved <em>g</em>(<em>n</em>)=<em>n</em><sup>2</sup>/4+O(<em>n</em><sup>7/4</sup>).</li>
+        <li>For every integer <em>k</em> with 2≤<em>k</em>≤6, sn(<em>K</em><sub><em>k</em>+1,⌊(<em>k</em>+1)<sup>2</sup>/4⌋+1</sub>)=<em>k</em>+1.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-k-planar-graphs"><p class="problem-heading"><strong>STACK NUMBER OF K-PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p>A graph is <em>k</em>-planar if it has a drawing in which every edge is crossed at most <em>k</em> times.</p>
+      <p class="question"><strong>Problem.</strong> For every fixed integer <em>k</em>≥2, does there exist a constant <em>c</em><sub><em>k</em></sub> such that sn(<em>G</em>)≤<em>c</em><sub><em>k</em></sub> for every <em>k</em>-planar graph <em>G</em>?</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Alam, Brandenburg, and Kobourov, <a href="https://arxiv.org/abs/1510.05891">On the Book Thickness of 1-Planar Graphs</a> (2015 preprint, Section 5).</li>
+        <li>Klawitter, Mchedlidze, and Nöllenburg, <a href="https://doi.org/10.1007/978-3-319-73915-1_19">Experimental Evaluation of Book Drawing Algorithms</a> (GD 2017, Section 1).</li>
+        <li>Brandenburg, <a href="https://arxiv.org/abs/2012.06874">Book Embeddings of <em>k</em>-Map Graphs</a> (2020 preprint, revised 2023, Section 5).</li>
+        <li>Dujmović, Morin, and Yelle, <a href="https://doi.org/10.7155/jgaa.00549">Two Results on Layered Pathwidth and Linear Layouts</a> (2021, Section 4).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every <em>n</em>-vertex <em>k</em>-planar graph <em>G</em> satisfies sn(<em>G</em>)≤30(<em>k</em>+1)log<sub>2</sub><em>n</em>.</li>
+        <li>1-planar graphs have constant stack number.</li>
+        <li>Optimal 2-planar graphs have bounded stack number, but this does not cover all 2-planar graphs.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-optimal-1-planar-graphs"><p class="problem-heading"><strong>STACK NUMBER OF OPTIMAL 1-PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p>An <em>n</em>-vertex 1-planar graph is <strong>optimal</strong> if it has the maximum possible number 4<em>n</em>−8 of edges.</p>
+      <p class="question"><strong>Problem.</strong> Determine sn(<em>G</em>) for optimal 1-planar graphs <em>G</em>.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Brandenburg, <a href="https://arxiv.org/abs/2312.15786">Embedding 1-Planar Graphs in Ten Pages</a> (2023 preprint, Section 5).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every optimal 1-planar graph has stack number at least 4, while every 1-planar graph has stack number at most 10.</li>
+        <li>Brandenburg conjectured that every optimal 1-planar graph has stack number 4.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-klein-bottle-graphs"><p class="problem-heading"><strong>STACK NUMBER OF KLEIN-BOTTLE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p>A graph is <strong>projective-planar</strong> if it has nonorientable genus at most 1, is embeddable on the Klein bottle if it has nonorientable genus at most 2, and is <strong>toroidal</strong> if it has orientable genus at most 1. The <strong>Euler genus</strong> of an orientable surface of genus <em>g</em> is 2<em>g</em>, while the Euler genus of a nonorientable surface of genus <em>h</em> is <em>h</em>; thus the torus and the Klein bottle both have Euler genus 2.</p>
+      <p class="question"><strong>Problem.</strong> Does there exist a constant <em>c</em> such that sn(<em>G</em>)≤<em>c</em> for every graph <em>G</em> embeddable on the Klein bottle?</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Nakamoto and Nozawa, <a href="https://combinatorialpress.com/cn/vol225/">Book Embedding of Projective-Planar Graphs</a> (2015).</li>
+        <li>Ozeki, Nakamoto, and Nozawa, <a href="https://doi.org/10.1137/16M1076174">Book Embedding of Graphs on the Projective Plane</a> (2019, Section 1).</li>
+        <li>Wood, <a href="https://mathstodon.xyz/@DavidWood/113251789256236855">post on the claimed minor-closed bound</a> (2024).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Planar graphs have stack number at most 4, projective-planar graphs at most 6, and toroidal graphs at most 7. Thus the Klein bottle is the first unresolved fixed-surface case and the only unresolved surface of Euler genus 2.</li>
+        <li>Heath and Istrail stated an O(<em>g</em>) bound and described N-LAYOUT for graphs of nonorientable genus <em>g</em>. This would answer the problem affirmatively, but Ozeki, Nakamoto, and Nozawa report that the nonorientable argument cannot be verified.</li>
+        <li>Blankenship claimed that every proper minor-closed graph class has bounded stack number. The proof uses the disputed fixed-surface result of Heath and Istrail, so it does not independently settle the Klein-bottle case.</li>
+        <li>For orientable genus <em>g</em>, the maximum stack number is Θ(√<em>g</em>). This does not settle the problem: graphs of fixed nonorientable genus can have arbitrarily large orientable genus.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-cartesian-products"><p class="problem-heading"><strong>STACK NUMBER OF CARTESIAN PRODUCTS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Let <em>K</em><sub><em>n</em></sub> be the complete graph on <em>n</em> vertices. Determine sn(<em>K</em><sub><em>n</em></sub>□<em>K</em><sub><em>n</em></sub>) as a function of <em>n</em>. Characterize the graphs <em>G</em> for which sn(<em>G</em>□<em>K</em><sub>2</sub>)=sn(<em>G</em>), and those for which sn(<em>G</em>□<em>K</em><sub>2</sub>)=sn(<em>G</em>)+1.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Chung, Leighton, and Rosenberg, <a href="https://doi.org/10.1137/0608002">Embedding Graphs in Books: A Layout Problem with Applications to VLSI Design</a> (1987, Section 3.7).</li>
+        <li>West, <a href="https://dwest.web.illinois.edu/regs/04rpt.pdf">Report on REGS on Extremal Problems in Combinatorics</a> (2004, “Pagenumber of graphs”).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>If <em>H</em> is bipartite and dispersable, then sn(<em>G</em>□<em>H</em>)≤sn(<em>G</em>)+Δ(<em>H</em>). Since <em>K</em><sub>2</sub> is dispersable, sn(<em>G</em>)≤sn(<em>G</em>□<em>K</em><sub>2</sub>)≤sn(<em>G</em>)+1 for every graph <em>G</em>; hence the two values in the problem exhaust all possibilities.</li>
+        <li>Let <em>P</em><sub><em>m</em></sub> and <em>C</em><sub><em>m</em></sub> denote the path and cycle on <em>m</em> vertices. For every <em>m</em>≥2, sn(<em>P</em><sub><em>m</em></sub>□<em>K</em><sub>2</sub>)=1. If <em>T</em> is a nonpath tree, then sn(<em>T</em>□<em>K</em><sub>2</sub>)=2, and for every <em>m</em>≥3, sn(<em>C</em><sub><em>m</em></sub>□<em>K</em><sub>2</sub>)=2. Thus paths realize equality, whereas nonpath trees and cycles realize an increase by one.</li>
+        <li>For the <em>d</em>-dimensional hypercube, sn(<em>Q</em><sub><em>d</em></sub>)=max{<em>d</em>−1,1}. Since <em>Q</em><sub><em>d</em></sub>=<em>Q</em><sub><em>d</em>−1</sub>□<em>K</em><sub>2</sub>, the stack number increases by one for every <em>d</em>≥3.</li>
+        <li>The graph <em>K</em><sub><em>n</em></sub>□<em>K</em><sub><em>n</em></sub> is the <em>n</em>×<em>n</em> rook graph, equivalently the line graph of <em>K</em><sub><em>n</em>,<em>n</em></sub>. It has <em>n</em><sup>2</sup> vertices and <em>n</em><sup>2</sup>(<em>n</em>−1) edges. The density lower bound and the general edge upper bound give <em>n</em>−1≤sn(<em>K</em><sub><em>n</em></sub>□<em>K</em><sub><em>n</em></sub>)≤<em>c</em><em>n</em><sup>3/2</sup> for <em>n</em>≥3 and some absolute constant <em>c</em>.</li>
+        <li>Under the restriction that the vertices of <em>K</em><sub><em>n</em></sub>□<em>K</em><sub><em>n</em></sub> occur row by row along the spine, every stack layout requires Ω(<em>n</em><sup>4/3</sup>) stacks. This lower bound does not apply to unrestricted vertex orders.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-odd-toroidal-grids"><p class="problem-heading"><strong>STACK NUMBER OF CARTESIAN POWERS OF ODD CYCLES</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p>Let <em>C</em><sub><em>k</em></sub> be the cycle on <em>k</em> vertices. Its <em>d</em>-fold Cartesian power is <em>C</em><sub><em>k</em></sub><sup>□<em>d</em></sup>=<em>C</em><sub><em>k</em></sub>□⋯□<em>C</em><sub><em>k</em></sub>, with <em>d</em> factors.</p>
+      <p class="question"><strong>Problem.</strong> For every fixed odd integer <em>k</em>≥3, is sn(<em>C</em><sub><em>k</em></sub><sup>□<em>d</em></sup>)=O(<em>d</em>) as <em>d</em>→∞?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Geng, Hao, and Yang, <a href="https://doi.org/10.1016/j.dam.2026.02.022">On the Stack Layouts of Toroidal Grids</a> (2026, Section 5).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>For all integers <em>m</em>,<em>n</em>≥3, sn(<em>C</em><sub><em>m</em></sub>□<em>C</em><sub><em>n</em></sub>)=3.</li>
+        <li>For every fixed even <em>k</em>, sn(<em>C</em><sub><em>k</em></sub><sup>□<em>d</em></sup>)≤2<em>d</em>−1, so together with the density lower bound below the stack number is Θ(<em>d</em>). For <em>k</em>=4, the upper bound is exact: <em>C</em><sub>4</sub><sup>□<em>d</em></sup>≅<em>Q</em><sub>2<em>d</em></sub> and sn(<em>Q</em><sub>2<em>d</em></sub>)=2<em>d</em>−1.</li>
+        <li>For fixed odd <em>k</em>≥5, the current upper bound is 5·2<sup><em>d</em>−2</sup>−2; for <em>k</em>=3 it is 2<sup><em>d</em></sup>−1.</li>
+        <li>Density gives sn(<em>C</em><sub><em>k</em></sub><sup>□<em>d</em></sup>)≥<em>d</em>−1+o(1) for fixed <em>k</em>.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-bipartite-toroidal-graphs"><p class="problem-heading"><strong>STACK NUMBER OF BIPARTITE TOROIDAL GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p>A graph is <strong>toroidal</strong> if it has orientable genus at most 1.</p>
+      <p class="question"><strong>Problem.</strong> Determine the stack number of bipartite toroidal graphs; the value is 3, 4, or 5.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Nakamoto, Ota, and Ozeki, <a href="https://doi.org/10.1137/100794651">Book Embedding of Toroidal Bipartite Graphs</a> (2012, introduction).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every bipartite toroidal graph has stack number at most 5.</li>
+        <li>Nonplanar bipartite toroidal graphs give the lower bound 3, and no example requiring more than 3 pages is known.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="twist-number-of-planar-graphs"><p class="problem-heading"><strong>TWIST NUMBER OF PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p>A <em>k</em>-twist in a vertex order is a set of <em>k</em> pairwise crossing edges. The twist number twn(<em>G</em>) is the minimum, over all vertex orders of <em>G</em>, of the largest twist. Equivalently, twn(<em>G</em>)≤<em>k</em>−1 if and only if <em>G</em> is outer <em>k</em>-quasi-planar, meaning that it has a convex straight-line drawing with no <em>k</em> pairwise crossing edges.</p>
+      <p class="question"><strong>Problem.</strong> Determine the twist number of planar graphs; the value is 3 or 4.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Chaplick, Kryven, Liotta, Löffler, and Wolff, <a href="https://doi.org/10.57717/cgt.v5i1.61">Beyond Outerplanarity</a> (Computing in Geometry and Topology 2026, Question 18).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every planar graph has stack number at most 4, and therefore twist number at most 4.</li>
+        <li>Some planar graphs, including planar 3-trees, have twist number at least 3.</li>
+        <li>For every graph <em>G</em>, twn(<em>G</em>)≤sn(<em>G</em>) and sn(<em>G</em>)=O(twn(<em>G</em>) log twn(<em>G</em>)).</li>
+        <li>Among <em>n</em>-vertex graphs with twist number at most <em>k</em>, the maximum number of edges is <em>n</em>(<em>n</em>−1)/2 when <em>n</em>≤2<em>k</em>+1, and 2<em>kn</em>−(2<em>k</em>+1)<em>k</em> when <em>n</em>≥2<em>k</em>+1.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="queue-numbers">
+    <h3>Queue Numbers</h3>
+
+    <article class="problem" id="queue-number-of-planar-graphs"><p class="problem-heading"><strong>QUEUE NUMBER OF PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the queue number of planar graphs; the value lies between 4 and 48.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Heath, Leighton, and Rosenberg, <a href="https://doi.org/10.1137/0405031">Comparing Queues and Stacks as Machines for Laying Out Graphs</a> (1992).</li>
+        <li>Heath and Rosenberg, <a href="https://doi.org/10.1137/0221055">Laying Out Graphs Using Queues</a> (1992).</li>
+        <li>Demaine, Mitchell, and O’Rourke, <a href="https://topp.openproblem.net/p52">The Open Problems Project, Problem 52</a>.</li>
+        <li>Dujmović, Joret, Micek, Morin, Ueckerdt, and Wood, <a href="https://doi.org/10.1145/3385731">Planar Graphs Have Bounded Queue-Number</a> (2020), Section 10, Open Problem 1.</li>
+        <li>Bekos, Gronemann, and Raftopoulou, <a href="https://doi.org/10.1007/s00453-022-01037-4">An Improved Upper Bound on the Queue Number of Planar Graphs</a> (Algorithmica 2023, introduction).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>A planar 3-tree requiring 4 queues supplies the best lower bound.</li>
+        <li>Dujmović, Joret, Micek, Morin, Ueckerdt, and Wood proved a 49-queue upper bound and state in Section 10 that their proof can be tweaked to give 48.</li>
+        <li>The published claim of an upper bound of 42 has unresolved gaps, so 48 is retained here.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-number-of-bipartite-planar-graphs"><p class="problem-heading"><strong>QUEUE NUMBER OF BIPARTITE PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the queue number of bipartite planar graphs; the value lies between 3 and 28.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bekos, Gronemann, and Raftopoulou, <a href="https://doi.org/10.1007/s00453-022-01037-4">An Improved Upper Bound on the Queue Number of Planar Graphs</a> (Algorithmica 2023, concluding discussion).</li>
+        <li>Förster, Kaufmann, Merker, Pupyrev, and Raftopoulou, <a href="https://doi.org/10.1007/978-3-031-38906-1_29">Linear Layouts of Bipartite Planar Graphs</a> (GD 2023, Section 6).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>A 2-degenerate bipartite planar graph requiring 3 queues is known.</li>
+        <li>Every bipartite planar graph has a 28-queue layout.</li>
+        <li>For 2-degenerate plane quadrangulations, the sharper interval is 3–5.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-number-of-planar-3-trees"><p class="problem-heading"><strong>QUEUE NUMBER OF PLANAR 3-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the queue number of planar 3-trees; the value is 4 or 5.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Alam, Bekos, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1007/s00453-020-00697-4">Queue Layouts of Planar 3-Trees</a> (Algorithmica 2021, Section 4).</li>
+        <li>Bekos, Gronemann, and Raftopoulou, <a href="https://doi.org/10.1007/s00453-022-01037-4">An Improved Upper Bound on the Queue Number of Planar Graphs</a> (Algorithmica 2023, Section 6).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Alam, Bekos, Gronemann, Kaufmann, and Pupyrev constructed planar 3-trees requiring 4 queues.</li>
+        <li>The same work gives a 5-queue layout for every planar 3-tree.</li>
+        <li>An improvement from 5 to 4 would directly provide an improved general planar upper bound.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-number-of-k-trees"><p class="problem-heading"><strong>QUEUE NUMBER OF K-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the queue number of <em>k</em>-trees as a function of <em>k</em>; in particular, is it bounded by a polynomial in <em>k</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>West, <a href="https://dwest.web.illinois.edu/regs/queuenum.html">Stack and Queue Layouts</a> (REGS 2009, Question 2).</li>
+        <li>Wiechert, <a href="https://doi.org/10.37236/6429">On the Queue-Number of Graphs with Bounded Tree-Width</a> (Electronic Journal of Combinatorics 2017, Section 5).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Equivalently, determine the queue number of graphs with treewidth at most <em>k</em>.</li>
+        <li>The original boundedness proof gave a doubly exponential upper bound in <em>k</em>.</li>
+        <li>Wiechert proved the current 2<sup><em>k</em></sup>−1 upper bound and, for every <em>k</em>≥2, the <em>k</em>+1 lower bound.</li>
+        <li>The queue number of 1-trees is 1, and the queue number of 2-trees is 3, exactly matching Wiechert’s upper bound.</li>
+        <li>Pathwidth <em>p</em> gives queue number at most <em>p</em>.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-number-of-hypercubes"><p class="problem-heading"><strong>QUEUE NUMBER OF HYPERCUBES</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p>The <em>n</em>-dimensional hypercube <em>Q</em><sub><em>n</em></sub> has vertex set {0,1}<sup><em>n</em></sup>, with two vertices adjacent if and only if their binary strings differ in exactly one coordinate.</p>
+      <p class="question"><strong>Problem.</strong> Determine qn(<em>Q</em><sub><em>n</em></sub>). In particular, does there exist a constant <em>c</em> such that qn(<em>Q</em><sub><em>n</em></sub>)≥<em>n</em>−<em>c</em> log <em>n</em> for every sufficiently large <em>n</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Gregor, Škrekovski, and Vukašinović, <a href="https://doi.org/10.1137/100813865">Queue Layouts of Hypercubes</a> (SIAM Journal on Discrete Mathematics 2012).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The best lower bound is qn(<em>Q</em><sub><em>n</em></sub>)≥(1/2−o(1))<em>n</em>.</li>
+        <li>Gregor, Škrekovski, and Vukašinović constructed a layout with <em>n</em>−⌊log<sub>2</sub><em>n</em>⌋ queues. Thus a positive answer to the problem would imply qn(<em>Q</em><sub><em>n</em></sub>)=<em>n</em>−Θ(log <em>n</em>).</li>
+        <li>Earlier milestones successively improved the elementary <em>n</em>−1 upper bound.</li>
+        <li>The folded hypercube <em>FQ</em><sub><em>n</em></sub> is obtained from <em>Q</em><sub><em>n</em></sub> by joining each binary string to its complement. Geng, Hao, and Yang proved qn(<em>FQ</em><sub><em>n</em></sub>)≤2<em>n</em>−2, and Pai improved this to qn(<em>FQ</em><sub><em>n</em></sub>)≤<em>n</em>. These bounds concern a supergraph of <em>Q</em><sub><em>n</em></sub> and do not improve the best known upper bound for qn(<em>Q</em><sub><em>n</em></sub>).</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="sparse-twin-width-and-queue-number"><p class="problem-heading"><strong>SPARSE TWIN-WIDTH AND QUEUE NUMBER</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p>A <a href="https://en.wikipedia.org/wiki/Hereditary_property">hereditary</a> graph class has <strong>bounded sparse twin-width</strong> if it has bounded <a href="https://en.wikipedia.org/wiki/Twin-width">twin-width</a> and, for some fixed <em>t</em>, no graph in the class contains <em>K</em><sub><em>t</em>,<em>t</em></sub> as a subgraph.</p>
+      <p class="question"><strong>Problem.</strong> Does every hereditary graph class of bounded sparse twin-width have bounded queue number?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Dujmović, Eppstein, Hickingbotham, Morin, and Wood, <a href="https://doi.org/10.1007/s00493-021-4585-7">Stack-Number Is Not Bounded by Queue-Number</a> (Combinatorica 2022, Section 3).</li>
+        <li>Bonnet, Geniet, Tessera, and Thomassé, <a href="https://arxiv.org/abs/2204.12330">Twin-width VII: Groups</a> (2022 preprint, Sections 1.4 and 8).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every class with queue number at most <em>q</em> has twin-width at most 2<sup>2<sup>O(<em>q</em>)</sup></sup>; consequently every hereditary class of bounded queue number has bounded sparse twin-width.</li>
+        <li>A <em>2-lift</em> replaces each vertex by two copies and each edge by one of the two perfect matchings between the corresponding pairs. Random iterated 2-lifts of <em>K</em><sub>4</sub> yield cubic <a href="https://en.wikipedia.org/wiki/Expander_graph">expanders</a>, and every graph obtained from <em>K</em><sub>4</sub> by iterated 2-lifts has twin-width at most 6. The queue numbers of these expanders are conjectured to be unbounded; proving this would give a negative answer after taking their hereditary closure.</li>
+        <li>There is a hereditary graph class with queue number at most 4, and hence bounded sparse twin-width, but with unbounded stack number. Thus the analogous implication for stack number is false.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="polynomial-expansion-and-queue-number"><p class="problem-heading"><strong>POLYNOMIAL EXPANSION AND QUEUE NUMBER</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p>A depth-<em>r</em> shallow minor of a graph <em>G</em> is obtained from a subgraph of <em>G</em> by contracting pairwise vertex-disjoint connected subgraphs of radius at most <em>r</em>. A graph class 𝒢 has <em>polynomial expansion</em> if there is a polynomial <em>p</em> such that every depth-<em>r</em> shallow minor <em>H</em> of every <em>G</em>∈𝒢 has |E(<em>H</em>)|/|V(<em>H</em>)|≤<em>p</em>(<em>r</em>).</p>
+      <p class="question"><strong>Problem.</strong> Does every graph class with polynomial expansion have bounded queue number?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Dvořák, Huynh, Joret, Liu, and Wood, <a href="https://users.monash.edu/~davidwo/papers/NGPS.pdf">Notes on Graph Product Structure Theory</a>, Section 8, Open Problem 34.</li>
+        <li>Dujmović, Eppstein, Hickingbotham, Morin, and Wood, <a href="https://doi.org/10.1007/s00493-021-4585-7">Stack-Number Is Not Bounded by Queue-Number</a> (Combinatorica 2022, Section 3).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Bounded queue number implies bounded expansion, but bounded expansion alone is not sufficient.</li>
+        <li>Proper minor-closed classes have polynomial expansion and bounded queue number.</li>
+        <li>Many product-structured and beyond-planar classes with polynomial expansion have bounded queue number.</li>
+        <li>The bounded-queue/unbounded-stack separation class has polynomial expansion, so the analogous stack implication is false.</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <section id="stack-vs-queue">
+    <h3>Stack Versus Queue and Mixed Layouts</h3>
+
+    <article class="problem" id="queue-number-vs-stack-number"><p class="problem-heading"><strong>QUEUE NUMBER VS STACK NUMBER</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does there exist a function <em>f</em>:ℕ→ℕ such that qn(<em>G</em>)≤<em>f</em>(sn(<em>G</em>)) for every graph <em>G</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Heath, Leighton, and Rosenberg, <a href="https://doi.org/10.1137/0405031">Comparing Queues and Stacks as Machines for Laying Out Graphs</a> (1992).</li>
+        <li>Heath and Rosenberg, <a href="https://doi.org/10.1137/0221055">Laying Out Graphs Using Queues</a> (1992).</li>
+        <li>Dujmović and Wood, <a href="https://carleton.ca/scs/research/scs-technical-reports/technical-reports-2003/tr-03-04-new-results-in-graph-layout/">New Results in Graph Layout</a>, Technical Report TR-03-04 (2003).</li>
+        <li>Dujmović and Wood, <a href="https://doi.org/10.1007/978-3-540-39890-5_18">Tree-Partitions of <em>k</em>-Trees with Applications in Graph Layout</a> (WG 2003), Section 6.</li>
+        <li>Dujmović, <a href="https://cglab.ca/~vida/pubs/phd.html">Track Layouts of Graphs</a> (Ph.D. thesis, 2003), Open Problem 1.2.</li>
+        <li>Dujmović and Wood, <a href="https://doi.org/10.46298/dmtcs.346">Stacks, Queues and Tracks: Layouts of Graph Subdivisions</a> (2005, Open Problem 2).</li>
+        <li>West, <a href="https://dwest.web.illinois.edu/regs/queuenum.html">Stack and Queue Layouts</a>, Question 3.</li>
+        <li>Dujmović, Joret, Micek, Morin, Ueckerdt, and Wood, <a href="https://doi.org/10.1145/3385731">Planar Graphs Have Bounded Queue-Number</a> (JACM 2020, Open Problems, item 2).</li>
+        <li>Dujmović, Eppstein, Hickingbotham, Morin, and Wood, <a href="https://doi.org/10.1007/s00493-021-4585-7">Stack-Number Is Not Bounded by Queue-Number</a> (2022), introduction and the subsection “Is queue-number bounded by stack-number?”.</li>
+        <li>Leung, <a href="https://arxiv.org/abs/2303.15660">Graphs with Queue Number Three and Unbounded Stack Number</a> (2023 preprint), introduction.</li>
+        <li>Katheder, Kaufmann, Pupyrev, and Ueckerdt, <a href="https://doi.org/10.4230/LIPIcs.STACS.2025.56">Transforming Stacks into Queues: Mixed and Separated Layouts of Graphs</a> (STACS 2025), Open Problem 1.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every 1-stack graph has queue number at most 2; every 2-stack graph is planar and hence has bounded queue number.</li>
+        <li>It is enough to solve the problem for bipartite 3-stack graphs or for bipartite graphs admitting a (1,1)-mixed layout.</li>
+        <li>A possibly easier first question is whether cubic graphs admitting a (1,1)-mixed layout have bounded queue number. Wood's counting argument gives cubic graphs with unbounded queue number, but does not give such layouts.</li>
+        <li>The reverse implication is false: bounded queue number can coexist with unbounded stack number. In particular, the <a href="https://en.wikipedia.org/wiki/Strong_product_of_graphs">strong products</a> of three paths have queue number at most 4, maximum degree at most 26, and unbounded stack number.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-2-queue-graphs"><p class="problem-heading"><strong>STACK NUMBER OF 2-QUEUE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is the stack number of graphs with queue number at most 2 unbounded?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Leung, <a href="https://arxiv.org/abs/2303.15660">Graphs with Queue Number Three and Unbounded Stack Number</a> (2023 preprint), Section 8, Problem 8.2.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every 1-queue graph has stack number at most 2.</li>
+        <li>Graphs of queue number at most 4 and unbounded stack number were constructed in 2022.</li>
+        <li>Leung’s unpublished preprint claims that the upper endpoint is queue number 3; thus only 2 versus 3 remains.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="characterization-of-mixed-layouts"><p class="problem-heading"><strong>CHARACTERIZATION OF MIXED LAYOUTS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p>A <em>t</em>-<strong>twist</strong> consists of <em>t</em> pairwise crossing edges, and a <em>t</em>-<strong>rainbow</strong> consists of <em>t</em> pairwise nesting edges. There are two <em>t</em>-<strong>thick patterns</strong>, each with <em>t</em><sup>2</sup> edges: a <em>t</em>-twist in which every edge is replaced by a <em>t</em>-rainbow, and a <em>t</em>-rainbow in which every edge is replaced by a <em>t</em>-twist.</p>
+      <p class="question"><strong>Problem.</strong> Does there exist a function <em>F</em> such that every ordered graph containing neither <em>t</em>-thick pattern has mixed page number at most <em>F</em>(<em>t</em>), without any bound on its maximum degree?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Haun, Merker, and Pupyrev, <a href="https://doi.org/10.4230/LIPIcs.STACS.2025.45">Forbidden Patterns in Mixed Linear Layouts</a> (STACS 2025, Section 5).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>For bounded-degree ordered graphs, bounded mixed page number is equivalent to bounded thick patterns.</li>
+        <li>Explicit bounds are known for separated matchings and for arbitrary matchings.</li>
+        <li>For every fixed page bound at least 2, there is no finite exact obstruction set in full generality.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="mixed-page-number-of-complete-graphs"><p class="problem-heading"><strong>MIXED PAGE NUMBER OF COMPLETE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine mpn(<em>K</em><sub><em>n</em></sub>) for every <em>n</em>, or at least determine lim mpn(<em>K</em><sub><em>n</em></sub>)/<em>n</em> if the limit exists.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>West, <a href="https://dwest.web.illinois.edu/regs/quack.html">Quack Number: Queue/Stack Decomposition</a> (REGS 2010, Question 2).</li>
+        <li>Alam, Bekos, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1016/j.tcs.2022.07.036">The Mixed Page Number of Graphs</a> (Theoretical Computer Science 2022, concluding open problems).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>⌈3(<em>n</em>−4)/8⌉≤mpn(<em>K</em><sub><em>n</em></sub>)≤2⌈<em>n</em>/5⌉.</li>
+        <li>The ordinary stack and queue numbers of <em>K</em><sub><em>n</em></sub> are both known exactly, so the gap is genuinely about mixing page types.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="mixed-page-number-of-complete-bipartite-graphs"><p class="problem-heading"><strong>MIXED PAGE NUMBER OF COMPLETE BIPARTITE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine mpn(<em>K</em><sub><em>n</em>,<em>n</em></sub>) when arbitrary vertex orders are permitted. (The separated variant is already known exactly.)</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>West, <a href="https://dwest.web.illinois.edu/regs/quack.html">Quack Number: Queue/Stack Decomposition</a> (REGS 2010, Question 2).</li>
+        <li>Alam, Bekos, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1016/j.tcs.2022.07.036">The Mixed Page Number of Graphs</a> (Theoretical Computer Science 2022, concluding open problems).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>For separated layouts the exact value is ⌈2<em>n</em>/3⌉.</li>
+        <li>Without separation, ⌈<em>n</em>/3⌉≤mpn(<em>K</em><sub><em>n</em>,<em>n</em></sub>)≤⌊<em>n</em>/2⌋.</li>
+        <li>The best known unrestricted layouts exploit interleaving, which is precisely what the separated theorem forbids.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="mixed-page-number-of-planar-graphs"><p class="problem-heading"><strong>MIXED PAGE NUMBER OF PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the mixed page number of planar graphs; the value is 3 or 4.</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Pupyrev, <a href="https://doi.org/10.1007/978-3-319-73915-1_17">Mixed Linear Layouts of Planar Graphs</a> (GD 2017, concluding section).</li>
+        <li>Alam, Bekos, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1016/j.tcs.2022.07.036">The Mixed Page Number of Graphs</a> (Theoretical Computer Science 2022, concluding open problems).</li>
+        <li>Angelini, Bekos, Kindermann, and Mchedlidze, <a href="https://doi.org/10.1016/j.tcs.2022.09.019">On Mixed Linear Layouts of Series-Parallel Graphs</a> (Theoretical Computer Science 2022, open-problems section).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The upper bound follows from the four-stack theorem for planar graphs. The lower bound can be obtained by taking the planar disjoint union of a graph with no 2-stack layout, a graph with no 2-queue layout, and a graph with no (1,1)-mixed layout; these exhaust the three possible types of two-page mixed layouts.</li>
+        <li>It remains open whether every planar graph admits a (2,1)-mixed layout. More generally, no fixed pair <em>s</em>,<em>q</em>&gt;0 with 2&lt;<em>s</em>+<em>q</em>≤4 is known to suffice for all planar graphs.</li>
+        <li>There are planar graphs with no (1,1)-mixed layout, even among 2-trees and among bipartite planar graphs. These examples do not establish mixed page number 3 because the same graphs may admit two-stack or two-queue layouts.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="1-stack-2-queue-layouts-of-2-trees"><p class="problem-heading"><strong>(1,2)-MIXED LAYOUTS OF 2-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does every 2-tree admit a (1,2)-mixed layout?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Angelini, Bekos, Kindermann, and Mchedlidze, <a href="https://doi.org/10.1016/j.tcs.2022.09.019">On Mixed Linear Layouts of Series-Parallel Graphs</a> (Theoretical Computer Science 2022, open-problems section).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every 2-tree has stack number at most 2 and queue number at most 3.</li>
+        <li>Some 2-trees admit no (1,1)-mixed layout.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="local-union-forest-dispersable">
+    <h3>Local, Union, Forest, and Dispersable Layouts</h3>
+    <p>In a <em>k</em>-local stack or queue layout, every vertex is incident to edges on at most <em>k</em> pages; the total number of pages is unrestricted. In a <em>k</em>-union stack or queue layout, the edges are partitioned into <em>k</em> pages, each of which is a vertex-disjoint union of one-page stack or queue graphs, respectively. Subscripts ℓ and u denote the corresponding local and union parameters. A <strong>forest stack layout</strong> is a stack layout in which every stack is a forest; its minimum number of stacks is the forest stack number fsn(<em>G</em>).</p>
+    <p>A <strong>dispersable book embedding</strong> is a stack layout in which every page is a matching. The <strong>dispersable book thickness</strong> dbt(<em>G</em>) is the minimum number of pages in such an embedding. Thus dbt(<em>G</em>)≥Δ(<em>G</em>); <em>G</em> is <strong>dispersable</strong> if equality holds and <strong>nearly dispersable</strong> if dbt(<em>G</em>)=Δ(<em>G</em>)+1.</p>
+
+    <article class="problem" id="forest-stack-number-vs-stack-number"><p class="problem-heading"><strong>FOREST STACK NUMBER VS STACK NUMBER</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is fsn(<em>G</em>)≤sn(<em>G</em>)+1 for every graph <em>G</em>, where fsn denotes forest stack number?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Dujmović and Wood, <a href="https://doi.org/10.1007/s00454-007-1318-7">Graph Treewidth and Geometric Thickness Parameters</a> (2007), Section 10, “Book Arboricity”.</li>
+        <li>Scherzer, <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-scherzer-22.pdf">Forest Stack Layouts</a> (bachelor’s thesis, 2022), Conjecture 1.1 and Question 5.4.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The density argument motivating the conjecture gives |E(<em>G</em>)|≤(sn(<em>G</em>)+1)(|V(<em>G</em>)|−1), but it does not construct forest pages.</li>
+        <li>For every <em>k</em>, there exists a graph with stack number <em>k</em> and forest stack number <em>k</em>+1, so the proposed additive constant would be best possible.</li>
+        <li>For complete graphs, fsn(<em>K</em><sub><em>n</em></sub>)=⌈<em>n</em>/2⌉; every outerplanar graph has forest stack number at most 2, every planar 3-tree at most 3, and every <em>k</em>-tree at most <em>k</em>+1.</li>
+        <li>With a prescribed vertex order, the ratio between forest stack number and stack number can be at least 3/2, and a 2-stack order may require four forest stacks. There is also an upward-planar DAG <em>D</em> with sn(<em>D</em>)=2 and fsn(<em>D</em>)≥4.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="forest-stack-number-of-complete-bipartite-graphs"><p class="problem-heading"><strong>FOREST STACK NUMBER OF COMPLETE BIPARTITE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine fsn(<em>K</em><sub><em>m</em>,<em>n</em></sub>) for all positive integers <em>m</em>,<em>n</em>; in particular, characterize the pairs for which fsn(<em>K</em><sub><em>m</em>,<em>n</em></sub>)&lt;min{<em>m</em>,<em>n</em>}.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Scherzer, <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-scherzer-22.pdf">Forest Stack Layouts</a> (bachelor’s thesis, 2022), Questions 5.1–5.2 and the preceding discussion.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The star decomposition gives fsn(<em>K</em><sub><em>m</em>,<em>n</em></sub>)≤min{<em>m</em>,<em>n</em>}.</li>
+        <li>If <em>m</em>≤<em>n</em> and <em>n</em>&gt;<em>m</em><sup>2</sup>−<em>m</em>+1, then fsn(<em>K</em><sub><em>m</em>,<em>n</em></sub>)=<em>m</em>.</li>
+        <li>The first strict example is fsn(<em>K</em><sub>4,4</sub>)=3&lt;4.</li>
+        <li>Forest-page density gives fsn(<em>K</em><sub><em>m</em>,<em>n</em></sub>)≥⌈<em>mn</em>/(<em>m</em>+<em>n</em>−1)⌉.</li>
+        <li>Even ordinary sn(<em>K</em><sub><em>n</em>,<em>n</em></sub>) is known only between ⌈<em>n</em>/2⌉ and ⌊2<em>n</em>/3⌋+1.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="union-stack-number-of-complete-graphs"><p class="problem-heading"><strong>UNION STACK NUMBER OF COMPLETE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine sn<sub>u</sub>(<em>K</em><sub><em>n</em></sub>) for every <em>n</em>, or at least determine its asymptotic leading constant.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Merker, <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ma-merker-20.pdf">Ordered Covering Numbers</a>, Question 5.1 (master’s thesis, 2020).</li>
+        <li>Felsner, Merker, Ueckerdt, and Valtr, <a href="https://doi.org/10.1007/978-3-030-92931-2_19">Linear Layouts of Complete Graphs</a> (GD 2021, Section 5, Question 9).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li><em>n</em>/3−O(1)≤sn<sub>u</sub>(<em>K</em><sub><em>n</em></sub>)≤4<em>n</em>/9+O(1).</li>
+        <li>The local stack number is known up to an additive constant: <em>n</em>/3±O(1).</li>
+        <li>For <em>n</em>≥4, the classical stack number is exactly ⌈<em>n</em>/2⌉.</li>
+        <li>Among the four local/union stack/queue complete-graph variants in the source, this is the remaining asymptotic gap.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="local-and-union-layouts-of-complete-bipartite-graphs"><p class="problem-heading"><strong>LOCAL AND UNION LAYOUTS OF COMPLETE BIPARTITE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the local and union stack and queue numbers of <em>K</em><sub><em>m</em>,<em>n</em></sub>, exactly or asymptotically, both with arbitrary orders and with the two partite sets separated.</p>
+      <p class="status"><strong>Related to:</strong></p>
+      <ul class="status source-list">
+        <li>Felsner, Merker, Ueckerdt, and Valtr, <a href="https://doi.org/10.1007/978-3-030-92931-2_19">Linear Layouts of Complete Graphs</a> (GD 2021, conclusion).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Local and union stack number differ by at most a constant factor in general, while ordinary stack number is not bounded by either parameter.</li>
+        <li>Three of the four corresponding local/union stack/queue parameters of complete graphs are known up to an additive constant.</li>
+        <li>Even the ordinary stack number of complete bipartite graphs is not known exactly in general.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="local-and-union-stack-numbers-of-planar-graphs"><p class="problem-heading"><strong>LOCAL AND UNION STACK NUMBERS OF PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the local and union stack numbers of planar graphs; each value is 3 or 4.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Merker, <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-merker-18.pdf">Local Page Numbers</a> (bachelor’s thesis, 2018), Questions 6.1–6.2.</li>
+        <li>Merker and Ueckerdt, <a href="https://doi.org/10.1007/978-3-030-35802-0_34">Local and Union Page Numbers</a> (GD 2019), Section 5.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every planar graph has local and union stack number at most 4. A planar graph with local stack number 3 is known; since local stack number never exceeds union stack number, both class maxima are at least 3.</li>
+        <li>The classical four-stack planar witnesses do not automatically require four local or union stacks.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="local-stack-number-of-k-trees"><p class="problem-heading"><strong>LOCAL STACK NUMBER OF K-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> For every integer <em>k</em>≥3, determine the local stack number of graphs with treewidth at most <em>k</em>; the value is <em>k</em> or <em>k</em>+1.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Merker, <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-merker-18.pdf">Local Page Numbers</a> (bachelor’s thesis, 2018), Question 6.4.</li>
+        <li>Merker and Ueckerdt, <a href="https://doi.org/10.1007/978-3-030-35802-0_34">Local and Union Page Numbers</a> (GD 2019), Sections 4–5.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every <em>k</em>-tree has local stack number at most <em>k</em>+1.</li>
+        <li>For every <em>k</em>≥3, a <em>k</em>-tree with local stack number <em>k</em> is known.</li>
+        <li>The classical maximum stack number is <em>k</em>+1 for every <em>k</em>≥3, but that construction need not force the local maximum.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="local-queue-number-of-planar-graphs"><p class="problem-heading"><strong>LOCAL QUEUE NUMBER OF PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the local queue number of planar graphs; the value is 3 or 4.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Merker and Ueckerdt, <a href="https://doi.org/10.1007/978-3-030-68766-3_3">The Local Queue Number of Graphs with Bounded Treewidth</a> (GD 2020, Question 13).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every planar graph has local queue number at most 4.</li>
+        <li>A planar treewidth-2 construction has local queue number 3.</li>
+        <li>Ordinary planar queue number is at least 4, but that lower bound does not transfer to the local relaxation.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="local-queue-number-of-k-trees"><p class="problem-heading"><strong>LOCAL QUEUE NUMBER OF K-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> For every integer <em>k</em>≥2, determine the local queue number of graphs with treewidth at most <em>k</em>; the value lies between ⌈<em>k</em>/2⌉+1 and <em>k</em>+1.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Merker and Ueckerdt, <a href="https://doi.org/10.1007/978-3-030-68766-3_3">The Local Queue Number of Graphs with Bounded Treewidth</a> (GD 2020, Question 12).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>For <em>k</em>=1, the maximum local queue number is 1.</li>
+        <li>The upper and lower bounds are due to Merker and Ueckerdt.</li>
+        <li>The local queue number of graphs with treewidth at most 2 is 3.</li>
+        <li>Union queue number is linear on <em>k</em>-trees, but this does not fix the local value.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="dispersable-book-thickness-of-planar-bipartite-graphs"><p class="problem-heading"><strong>DISPERSABLE BOOK THICKNESS OF PLANAR BIPARTITE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is every planar bipartite graph <em>G</em> dispersable; equivalently, does dbt(<em>G</em>)=Δ(<em>G</em>)?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Alam, Bekos, Dujmović, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1016/j.tcs.2021.01.035">On Dispersable Book Embeddings</a> (Theoretical Computer Science 2021, conclusion).</li>
+        <li>Kainen and Overbay, <a href="https://arxiv.org/abs/2107.04728">Cubic Planar Bipartite Graphs Are Dispersable</a> (2021 preprint, Section 4).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Trees, even cycles, and complete bipartite graphs are dispersable.</li>
+        <li>Every cubic planar bipartite graph is dispersable.</li>
+        <li>Every planar bipartite graph <em>G</em> satisfies dbt(<em>G</em>)≤4Δ(<em>G</em>), since dbt(<em>G</em>)≤sn(<em>G</em>)Δ(<em>G</em>) and every planar graph has stack number at most 4.</li>
+        <li>Planarity is essential: for every fixed integer <em>k</em>≥3, there are <em>k</em>-regular bipartite graphs with arbitrarily large dispersable book thickness.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="dispersable-book-thickness-of-vertex-transitive-graphs"><p class="problem-heading"><strong>DISPERSABLE BOOK THICKNESS OF VERTEX-TRANSITIVE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Prove or disprove that every bipartite vertex-transitive graph <em>G</em> satisfies dbt(<em>G</em>)=Δ(<em>G</em>) and every nonbipartite vertex-transitive graph satisfies dbt(<em>G</em>)=Δ(<em>G</em>)+1.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Alam, Bekos, Dujmović, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1016/j.tcs.2021.01.035">On Dispersable Book Embeddings</a> (Theoretical Computer Science 2021).</li>
+        <li>Kainen and Overbay, <a href="https://arxiv.org/abs/2107.04728">Cubic Planar Bipartite Graphs Are Dispersable</a> (2021 preprint, conclusion).</li>
+        <li>Kainen, Joslin, and Overbay, <a href="https://doi.org/10.7155/jgaa.v28i1.2941">On Dispersability of Some Circulant Graphs</a> (JGAA 2024, Section 8).</li>
+        <li>Overbay, Joslin, and Kainen, <a href="https://doi.org/10.26493/2590-9770.1799.53e">All Bipartite Circulants Are Dispersable</a> (The Art of Discrete and Applied Mathematics 2025, introduction).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every bipartite circulant graph is dispersable.</li>
+        <li>Regularity without vertex transitivity is insufficient: for every fixed degree at least 3 there are regular bipartite graphs of arbitrarily large dispersable book thickness.</li>
+        <li>The Gray graph and Folkman graph are concrete non-vertex-transitive counterexamples to the older regular-bipartite conjecture.</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <section id="track-layouts">
+    <h3>Track Layouts</h3>
+    <p>A <em>t</em>-track layout is a proper vertex coloring with ordered color classes, called tracks, such that no two edges joining the same pair of tracks form an X-crossing. The minimum <em>t</em> is the track number tn(<em>G</em>).</p>
+
+    <article class="problem" id="track-number-of-planar-graphs"><p class="problem-heading"><strong>TRACK NUMBER OF PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the track number of planar graphs; the value lies between 8 and 225.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Dujmović, Pór, and Wood, <a href="https://doi.org/10.46298/dmtcs.315">Track Layouts of Graphs</a> (2004), Section 7.</li>
+        <li>Dujmović, Morin, and Wood, <a href="https://doi.org/10.1137/S0097539702416141">Layout of Graphs with Bounded Tree-Width</a> (2005, Section 8, Open Problems 1–2).</li>
+        <li>Dujmović and Wood, <a href="https://cglab.ca/~vida/pubs/papers/3d-revised.pdf">Three-Dimensional Drawings</a> (2013), Open Problem 14.2.</li>
+        <li>Pupyrev, <a href="https://doi.org/10.7155/jgaa.00536">Improved Bounds for Track Numbers of Planar Graphs</a> (2020), Section 6 and the planar row of Table 1.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Bounded planar queue number implies bounded planar track number.</li>
+        <li>Pupyrev gave the explicit upper bound 225 and constructed a planar graph requiring 8 tracks.</li>
+        <li>The earlier general conversion through queue layouts produced a vastly larger constant.</li>
+        <li>Outerplanar graphs have exact maximum track number 5.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="track-number-of-planar-3-trees"><p class="problem-heading"><strong>TRACK NUMBER OF PLANAR 3-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the track number of planar 3-trees; the value lies between 8 and 25.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Pupyrev, <a href="https://doi.org/10.7155/jgaa.00536">Improved Bounds for Track Numbers of Planar Graphs</a> (2020), Section 6 and the planar-3-tree row of Table 1.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>A planar 3-tree requiring 8 tracks is known.</li>
+        <li>Every planar 3-tree has a 25-track layout; the previous upper bound was 4,000.</li>
+        <li>The lower-bound transfer adds three tracks to an outerplanar witness, whose exact maximum is 5.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="track-number-of-k-trees"><p class="problem-heading"><strong>TRACK NUMBER OF K-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the track number of graphs with treewidth at most <em>k</em> as a function of <em>k</em>; in particular, is it polynomial in <em>k</em>, or at most 2<sup>O(<em>k</em>)</sup>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Wiechert, <a href="https://doi.org/10.37236/6429">On the Queue-Number of Graphs with Bounded Tree-Width</a> (2017, Section 5).</li>
+        <li>Pupyrev, <a href="https://doi.org/10.7155/jgaa.00536">Improved Bounds for Track Numbers of Planar Graphs</a> (2020), Section 6, Open Problem 1.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The best general upper bound is (<em>k</em>+1)(2<sup><em>k</em>+1</sup>−2)<sup><em>k</em></sup>=2<sup>Θ(<em>k</em><sup>2</sup>)</sup>.</li>
+        <li>The lower bound is quadratic in <em>k</em>.</li>
+        <li>At treewidth 2, the interval is 7–15.</li>
+        <li>Planar 3-trees have the much smaller special upper bound 25.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="track-number-vs-queue-number"><p class="problem-heading"><strong>TRACK NUMBER VS QUEUE NUMBER</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p>For every integer <em>q</em>≥1, let <em>T</em>(<em>q</em>):=sup{tn(<em>G</em>):qn(<em>G</em>)≤<em>q</em>}.</p>
+      <p class="question"><strong>Problem.</strong> Determine <em>T</em>(<em>q</em>) as a function of <em>q</em>.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Pupyrev, <a href="https://doi.org/10.7155/jgaa.00536">Improved Bounds for Track Numbers of Planar Graphs</a> (2020), Section 6, Open Problem 2.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every <em>t</em>-track graph has queue number at most <em>t</em>−1, and this direction is tight.</li>
+        <li>The general reverse conversion gives <em>T</em>(<em>q</em>)≤4<em>q</em>·4<sup><em>q</em>(2<em>q</em>−1)(4<em>q</em>−1)</sup>.</li>
+        <li>Every 1-queue graph has a 4-track layout.</li>
+        <li>If <em>G</em> has queue number at most <em>q</em> and acyclic chromatic number at most <em>c</em>, then tn(<em>G</em>)≤<em>c</em>(2<em>q</em>)<sup><em>c</em>−1</sup>.</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <section id="directed-layouts-posets">
+    <h3>Directed and Upward Linear Layouts</h3>
+    <p>An <strong>upward</strong> layout of a DAG uses a topological vertex order. Throughout this section, sn(<em>G</em>), qn(<em>G</em>), and mpn(<em>G</em>) for a DAG denote the corresponding upward parameters; a mixed layout uses one topological order for all its stack and queue pages. An <strong>upward-planar DAG</strong> admits a crossing-free upward drawing. A poset layout uses a linear extension; its edges are the cover relations in the Hasse diagram. The <strong>width</strong> of a poset is the maximum size of an antichain. Its <strong>dimension</strong> is the minimum number of linear extensions whose intersection is the poset. A planar poset here means one whose Hasse diagram has an upward-planar drawing, not merely one with a planar undirected cover graph.</p>
+
+    <article class="problem" id="stack-number-of-upward-planar-dags"><p class="problem-heading"><strong>STACK NUMBER OF UPWARD-PLANAR DAGS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does there exist a constant <em>c</em> such that every upward-planar DAG <em>G</em> has upward stack number at most <em>c</em>?</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Nowakowski and Parker, <a href="https://doi.org/10.1007/BF00563521">Ordered Sets, Pagenumbers and Planarity</a> (Order 1989, concluding questions).</li>
+        <li>Heath and Pemmaraju, <a href="https://doi.org/10.1137/S0895480193252380">Stack and Queue Layouts of Posets</a> (SIAM Journal on Discrete Mathematics 1997, introduction and Section 7).</li>
+        <li>Frati, Fulek, and Ruiz-Vargas, <a href="https://doi.org/10.7155/jgaa.00292">On the Page Number of Upward Planar Directed Acyclic Graphs</a> (Journal of Graph Algorithms and Applications 2013, introduction).</li>
+        <li>Binucci, Da Lozzo, Di Giacomo, Didimo, Mchedlidze, and Patrignani, <a href="https://doi.org/10.1007/s00453-023-01142-y">Upward Book Embeddability of st-Graphs: Complexity and Algorithms</a> (Algorithmica 2023, introduction).</li>
+        <li>Bhore, Da Lozzo, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.1016/j.ejc.2022.103662">On the Upward Book Thickness Problem: Combinatorial and Complexity Results</a> (European Journal of Combinatorics 2023, introduction).</li>
+        <li>Nöllenburg and Pupyrev, <a href="https://doi.org/10.1007/978-3-031-49272-3_10">On Families of Planar DAGs with Constant Stack Number</a> (GD 2023), Introduction, Open Problem 1.</li>
+        <li>Jungeblut, Merker, and Ueckerdt, <a href="https://doi.org/10.1137/22M1522450">A Sublinear Bound on the Page Number of Upward Planar Graphs</a> (SIAM Journal on Discrete Mathematics 2023, abstract and introduction).</li>
+        <li>Jungeblut, Merker, and Ueckerdt, <a href="https://doi.org/10.46298/theoretics.25.25">Directed Acyclic Outerplanar Graphs Have Constant Stack Number</a> (TheoretiCS 2025, Open Problems 1.2 and 5.3).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The general upper bound is O((<em>n</em> log <em>n</em>)<sup>2/3</sup>).</li>
+        <li>An upward-planar graph requiring 5 pages is known.</li>
+        <li>Outerplanar DAGs have a constant upper bound, currently 1,160.</li>
+        <li>Every upward-planar embedding containing no embedded copy of the directed graph <em>N</em> with arcs (<em>a</em>,<em>b</em>), (<em>c</em>,<em>b</em>), and (<em>c</em>,<em>d</em>) admits an embedding-preserving upward 2-stack layout; this class includes series-parallel families.</li>
+        <li>Upward-planar 3-trees form another bounded subclass.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="mixed-page-number-of-upward-planar-dags"><p class="problem-heading"><strong>MIXED PAGE NUMBER OF UPWARD-PLANAR DAGS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does there exist a constant <em>c</em> such that mpn(<em>G</em>)≤<em>c</em> for every upward-planar DAG <em>G</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Haun, <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-haun-23.pdf">Mixed Page Number of Planar Directed Acyclic Graphs</a> (bachelor’s thesis, 2023), Open Question 6.3.</li>
+        <li>Haun, Merker, and Pupyrev, <a href="https://doi.org/10.4230/LIPIcs.STACS.2025.45">Forbidden Patterns in Mixed Linear Layouts</a> (STACS 2025, conclusion).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>There is an upward-planar DAG with mixed page number at least 3; this lower bound already holds for upward-planar bipartite DAGs.</li>
+        <li>Upward-planar DAGs have unbounded queue number: upward-planar Hasse diagrams of <em>n</em>-element planar posets can require Ω(√<em>n</em>) queues. Thus any constant mixed bound must genuinely use stack pages.</li>
+        <li>If <em>G</em>=(<em>A</em>∪<em>B</em>,<em>E</em>) is upward-planar and bipartite and every arc is directed from <em>A</em> to <em>B</em>, then sn(<em>G</em>), qn(<em>G</em>), and mpn(<em>G</em>) are at most 56. Boundedness remains open for general upward-planar bipartite DAGs.</li>
+        <li>Upward planarity is essential: directed acyclic 2-trees can have unbounded mixed page number. Even for bounded-degree upward-planar DAGs the problem remains open; it would suffice to find topological orders excluding a fixed-size thick pattern.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-planar-posets"><p class="problem-heading"><strong>STACK NUMBER OF PLANAR POSETS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does there exist a constant <em>c</em> such that every planar poset has stack number at most <em>c</em>?</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Nowakowski and Parker, <a href="https://doi.org/10.1007/BF00563521">Ordered Sets, Pagenumbers and Planarity</a> (Order 1989, concluding questions).</li>
+        <li>Heath and Pemmaraju, <a href="https://doi.org/10.1137/S0895480193252380">Stack and Queue Layouts of Posets</a> (SIAM Journal on Discrete Mathematics 1997, introduction and Section 7).</li>
+        <li>Frati, Fulek, and Ruiz-Vargas, <a href="https://doi.org/10.7155/jgaa.00292">On the Page Number of Upward Planar Directed Acyclic Graphs</a> (Journal of Graph Algorithms and Applications 2013, introduction).</li>
+        <li>Binucci, Da Lozzo, Di Giacomo, Didimo, Mchedlidze, and Patrignani, <a href="https://doi.org/10.1007/s00453-023-01142-y">Upward Book Embeddability of st-Graphs: Complexity and Algorithms</a> (Algorithmica 2023, introduction).</li>
+        <li>Bhore, Da Lozzo, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.1016/j.ejc.2022.103662">On the Upward Book Thickness Problem: Combinatorial and Complexity Results</a> (European Journal of Combinatorics 2023, introduction).</li>
+        <li>Nöllenburg and Pupyrev, <a href="https://doi.org/10.1007/978-3-031-49272-3_10">On Families of Planar DAGs with Constant Stack Number</a> (GD 2023), introduction.</li>
+        <li>Jungeblut, Merker, and Ueckerdt, <a href="https://doi.org/10.1137/22M1522450">A Sublinear Bound on the Page Number of Upward Planar Graphs</a> (SIAM Journal on Discrete Mathematics 2023, introduction).</li>
+        <li>Jungeblut, Merker, and Ueckerdt, <a href="https://doi.org/10.46298/theoretics.25.25">Directed Acyclic Outerplanar Graphs Have Constant Stack Number</a> (TheoretiCS 2025, Section 1.1).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The best lower bound is 5.</li>
+        <li>The sublinear upper bound for upward-planar DAGs applies.</li>
+        <li>N-free ordered families, whose posets contain no four-element N-shaped subposet, including series-parallel orders, use at most 2 pages.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-upward-planar-2-trees"><p class="problem-heading"><strong>STACK NUMBER OF UPWARD-PLANAR 2-TREES</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does there exist a constant <em>c</em> such that every upward-planar directed acyclic 2-tree has upward stack number at most <em>c</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Jungeblut, Merker, and Ueckerdt, <a href="https://doi.org/10.46298/theoretics.25.25">Directed Acyclic Outerplanar Graphs Have Constant Stack Number</a> (TheoretiCS 2025, Open Problem 5.2).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Outerplanar DAGs have upward stack number at most 1,160; hence boundedness holds for upward-planar directed acyclic 2-trees whose underlying graphs are outerplanar.</li>
+        <li>Without upward planarity, directed acyclic 2-trees have unbounded stack number.</li>
+        <li>Upward-planar 3-trees have bounded stack number, but an upward-planar completion argument does not cover partial 3-trees.</li>
+        <li>For <em>n</em>-vertex upward-planar DAGs, the known class maximum is at least 5 and at most O((<em>n</em> log <em>n</em>)<sup>2/3</sup>).</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="stack-number-of-outerplanar-dags"><p class="problem-heading"><strong>STACK NUMBER OF OUTERPLANAR DAGS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the upward stack number of outerplanar DAGs; the value lies between 4 and 1,160.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Pemmaraju, <a href="https://vtechworks.lib.vt.edu/bitstream/handle/10919/38418/LD5655.V856_1992.P378.pdf?sequence=1">Exploring the Powers of Stacks and Queues via Graph Layouts</a> (doctoral thesis, 1992, Chapter 4).</li>
+        <li>Heath, Pemmaraju, and Trenk, <a href="https://doi.org/10.1137/S0097539795280287">Stack and Queue Layouts of Directed Acyclic Graphs: Part I</a> (1999, Conjecture 1.1).</li>
+        <li>Bhore, Da Lozzo, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.1016/j.ejc.2022.103662">On the Upward Book Thickness Problem: Combinatorial and Complexity Results</a> (European Journal of Combinatorics 2023, Section 5, question (i)).</li>
+        <li>Nöllenburg and Pupyrev, <a href="https://doi.org/10.1007/978-3-031-49272-3_10">On Families of Planar DAGs with Constant Stack Number</a> (GD 2023, conclusion).</li>
+        <li>Jungeblut, Merker, and Ueckerdt, <a href="https://doi.org/10.46298/theoretics.25.25">Directed Acyclic Outerplanar Graphs Have Constant Stack Number</a> (TheoretiCS 2025, Section 5, Open Problem 5.1).</li>
+        <li>Alam, Bekos, Gronemann, and Kaufmann, <a href="https://doi.org/10.4230/LIPIcs.GD.2025.9">The Page Number of Monotone Directed Acyclic Outerplanar Graphs Is Four or Five</a> (GD 2025), introduction and Section 5.</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>An outerplanar DAG requiring 4 pages is known.</li>
+        <li>The first constant upper bound was 24,776.</li>
+        <li>The analysis of monotone outerplanar DAGs reduced the general bound to 1,160 in 2025.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-number-of-planar-posets"><p class="problem-heading"><strong>QUEUE NUMBER OF PLANAR POSETS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is the queue number of <em>n</em>-element planar posets Θ(√<em>n</em>)?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Heath and Pemmaraju, <a href="https://doi.org/10.1137/S0895480193252380">Stack and Queue Layouts of Posets</a> (SIAM Journal on Discrete Mathematics 1997, Section 7).</li>
+        <li>Knauer, Micek, and Ueckerdt, <a href="https://doi.org/10.1007/978-3-030-04414-5_14">The Queue-Number of Posets of Bounded Width or Height</a> (GD 2018, conclusion, Conjecture 4).</li>
+        <li>Felsner, Ueckerdt, and Wille, <a href="https://doi.org/10.1007/978-3-030-92931-2_17">On the Queue-Number of Partial Orders</a> (GD 2021, conclusion).</li>
+        <li>Goubault-Larrecq, <a href="https://pageperso.lis-lab.fr/alienor.goubault-larrecq/documents/Report_M1_Alienor.pdf">Queue Number of Planar Posets</a>, Section 4.3, Conjectures 3–4 (M1 report).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>There are planar posets with queue number Ω(√<em>n</em>).</li>
+        <li>Every planar poset of width <em>w</em> has queue number at most 3<em>w</em>−2.</li>
+        <li>The width-dependent bound does not give the conjectured O(√<em>n</em>) bound for arbitrary planar posets.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-number-vs-width-for-planar-posets"><p class="problem-heading"><strong>QUEUE NUMBER VS WIDTH FOR PLANAR POSETS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is qn(<em>P</em>)≤width(<em>P</em>) for every planar poset <em>P</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Felsner, Ueckerdt, and Wille, <a href="https://doi.org/10.1007/978-3-030-92931-2_17">On the Queue-Number of Partial Orders</a> (GD 2021), introduction and Section 4.</li>
+        <li>Alam, Bekos, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1007/s00453-022-01067-y">Lazy Queue Layouts of Posets</a> (Algorithmica 2023, Section 6, Conjecture 2).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The current interval for the class maximum is <em>w</em> to 3<em>w</em>−2.</li>
+        <li>The conjectured <em>w</em> bound holds when there is both a unique minimum and a unique maximum.</li>
+        <li>It also holds at width 2.</li>
+        <li>Quadratic lower-bound constructions for general posets are nonplanar.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-number-of-two-dimensional-posets"><p class="problem-heading"><strong>QUEUE NUMBER OF TWO-DIMENSIONAL POSETS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does the queue number of posets with dimension at most 2 and width at most <em>w</em> grow as o(<em>w</em><sup>2</sup>)?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Pupyrev, <a href="https://doi.org/10.1007/978-3-031-22203-0_25">Queue Layouts of Two-Dimensional Posets</a> (GD 2022, Section 4, first concluding question).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The current lower bound is 2(<em>w</em>−1).</li>
+        <li>The current upper bound is <em>w</em>(<em>w</em>+1)/2.</li>
+        <li>The lower-bound construction disproves qn(<em>P</em>)≤width(<em>P</em>), even for posets <em>P</em> of dimension 2.</li>
+        <li>The quadratic lower bound for unrestricted posets does not have dimension 2.</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <section id="extended-layout-models">
+    <h3>Extended Layout Models</h3>
+    <p>A <strong>deque page</strong> permits edges handled at either end of a double-ended queue; a <strong>rique page</strong> is its restricted-input variant, and the minimum number of rique pages is the <strong>rique number</strong> riq(<em>G</em>). A <strong>priority-queue layout</strong> of an edge-weighted graph ⟨<em>G</em>,<em>w</em>⟩ orders its vertices and partitions its edges into pages: scanning the vertices from left to right, each edge is inserted at its left endpoint and extracted at its right endpoint, when it must have minimum weight among the active edges on its page. The <strong>weighted priority-queue number</strong> pqn(<em>G</em>,<em>w</em>) is the minimum number of pages in such a layout. The <strong>universal priority-queue number</strong> pqn(<em>G</em>) is the least <em>k</em> such that pqn(<em>G</em>,<em>w</em>)≤<em>k</em> for every edge weighting <em>w</em> of <em>G</em>. A <em>d</em>-<strong>defective</strong> stack or queue page permits its crossing or nesting conflict graph to have maximum degree at most <em>d</em>; ordinary pages are the case <em>d</em>=0.</p>
+
+    <article class="problem" id="rique-number-of-complete-graphs"><p class="problem-heading"><strong>RIQUE NUMBER OF COMPLETE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Prove or disprove that riq(<em>K</em><sub><em>n</em></sub>)=⌊(<em>n</em>−1)/3⌋ for every <em>n</em>≥4.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bekos, Felsner, Kindermann, Kobourov, Kratochvíl, and Rutter, <a href="https://doi.org/10.1007/978-3-031-22203-0_27">The Rique-Number of Graphs</a> (GD 2022, Section 6, item (ii)).</li>
+        <li>Bekos, Kaufmann, Pavlidi, and Rieger, <a href="https://wadscccg2023.encs.concordia.ca/assets/pdf/CCCG/10.pdf">On the Deque and Rique Numbers of Complete and Complete Bipartite Graphs</a> (CCCG 2023, concluding discussion).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>For <em>n</em>≥4, (1−1/√2)(<em>n</em>−2)≤riq(<em>K</em><sub><em>n</em></sub>)≤⌊(<em>n</em>−1)/3⌋.</li>
+        <li>The conjectured exact value has been verified computationally for 4≤<em>n</em>≤30.</li>
+        <li>For comparison, deque-number(<em>K</em><sub><em>n</em></sub>)=⌈<em>n</em>/4⌉; the one-sided input restriction prevents transferring this formula to riques.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="rique-number-of-planar-graphs"><p class="problem-heading"><strong>RIQUE NUMBER OF PLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is riq(<em>G</em>)≤2 for every planar graph <em>G</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bekos, Felsner, Kindermann, Kobourov, Kratochvíl, and Rutter, <a href="https://doi.org/10.1007/978-3-031-22203-0_27">The Rique-Number of Graphs</a> (GD 2022, Section 6, item (iv)).</li>
+        <li>Bekos, Kaufmann, Pavlidi, and Rieger, <a href="https://wadscccg2023.encs.concordia.ca/assets/pdf/CCCG/10.pdf">On the Deque and Rique Numbers of Complete and Complete Bipartite Graphs</a> (CCCG 2023, Section 6, item (ii)).</li>
+        <li>Kaufmann and Pavlidi, <a href="https://eurocg2024.math.uoi.gr/data/uploads/paper_62.pdf">A Note on Mixed Linear Layouts of Planar Graphs</a>, introduction and conclusion (EuroCG 2024).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The maximum value of riq(<em>G</em>) over planar graphs <em>G</em> is between 2 and 4.</li>
+        <li>One-rique graphs are precisely the planar strongly one-sided subhamiltonian graphs; recognizing maximal planar one-rique graphs takes O(<em>n</em><sup>2</sup>) time.</li>
+        <li>Every series-parallel graph and every planar bipartite graph <em>G</em> satisfies riq(<em>G</em>)≤2, and both class bounds are tight.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="priority-queue-number-of-complete-graphs"><p class="problem-heading"><strong>PRIORITY-QUEUE NUMBER OF COMPLETE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine pqn(<em>K</em><sub><em>n</em></sub>).</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Di Giacomo, Didimo, Förster, Ueckerdt, and Zink, <a href="https://doi.org/10.4230/LIPIcs.WADS.2025.29">Linear Layouts of Graphs with Priority Queues</a> (WADS 2025, Section 7, item (i)).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The established bounds are ⌊(3−√5)<em>n</em>/8⌋≤pqn(<em>K</em><sub><em>n</em></sub>)≤<em>n</em>−1.</li>
+        <li>For comparison, ⌈(3−√5)<em>n</em>/4⌉≤pqn(<em>K</em><sub><em>n</em>,<em>n</em></sub>)≤<em>n</em>.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="priority-queue-number-of-outerplanar-graphs"><p class="problem-heading"><strong>PRIORITY-QUEUE NUMBER OF OUTERPLANAR GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Do outerplanar graphs have bounded priority-queue number?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Di Giacomo, Didimo, Förster, Ueckerdt, and Zink, <a href="https://doi.org/10.4230/LIPIcs.WADS.2025.29">Linear Layouts of Graphs with Priority Queues</a> (WADS 2025, Section 7, item (iii)).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every tree has priority-queue number 1.</li>
+        <li>Every graph of pathwidth at most <em>p</em> has priority-queue number at most <em>p</em>+1.</li>
+        <li>Priority-queue number is unbounded for graphs of treewidth 2, but this does not settle the outerplanar case.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="density-of-priority-queue-graphs"><p class="problem-heading"><strong>DENSITY OF PRIORITY-QUEUE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does there exist a function <em>f</em> such that |<em>E</em>(<em>G</em>)|≤<em>f</em>(<em>k</em>)|<em>V</em>(<em>G</em>)| for every graph <em>G</em> with pqn(<em>G</em>)≤<em>k</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Di Giacomo, Didimo, Förster, Ueckerdt, and Zink, <a href="https://doi.org/10.4230/LIPIcs.WADS.2025.29">Linear Layouts of Graphs with Priority Queues</a> (WADS 2025, Section 7, item (iv)).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Graphs with priority-queue number 1 form a minor-closed class characterized by eight forbidden minors.</li>
+        <li>Complete and balanced complete bipartite graphs have priority-queue number Θ(<em>n</em>); consequently, any bound of the form <em>f</em>(<em>k</em>)|V(<em>G</em>)| must have <em>f</em>(<em>k</em>)=Ω(<em>k</em>).</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="complexity-recognition">
+    <h3>Complexity and Recognition</h3>
+
+    <article class="problem" id="2-queue-graph-recognition"><p class="problem-heading"><strong>2-QUEUE GRAPH RECOGNITION</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Given a graph <em>G</em>, determine whether qn(<em>G</em>)≤2. Determine the computational complexity of this decision problem.</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Heath and Rosenberg, <a href="https://doi.org/10.1137/0221055">Laying Out Graphs Using Queues</a> (1992).</li>
+        <li>Depian, Fink, Ganian, and Surianarayanan, <a href="https://doi.org/10.4230/LIPIcs.ESA.2025.15">Linear Layouts Revisited: Stacks, Queues, and Exact Algorithms</a> (ESA 2025).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Recognizing graphs with queue number at most 1 is NP-complete. This does not imply hardness for queue number at most 2.</li>
+        <li>When the vertex order is prescribed, the minimum number of queues equals the size of a largest rainbow and an optimal queue assignment is computable in polynomial time.</li>
+        <li>The 2019 thesis proposes the reduction <em>G</em>↦<em>K</em><sub>2</sub>∨<em>G</em>, where two adjacent vertices are added and made adjacent to every vertex of <em>G</em>, but the corresponding peer-reviewed paper omits the two-queue claim.</li>
+        <li>Minimum queue layout is fixed-parameter tractable when parameterized by vertex integrity.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="1-stack-1-queue-recognition"><p class="problem-heading"><strong>(1,1)-MIXED LAYOUT RECOGNITION</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p class="question"><strong>Problem.</strong> Given a graph <em>G</em>, determine whether <em>G</em> admits a (1,1)-mixed layout. Determine the computational complexity both in general and when <em>G</em> is restricted to be a 2-tree or a bipartite planar graph.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Klute, <a href="https://repositum.tuwien.at/bitstream/20.500.12708/1338/2/Klute%20Fabian%20-%202020%20-%20Avoiding%20crossings%20in%20non-planar%20graph%20layouts.pdf">Avoiding Crossings in Non-Planar Graph Layouts</a>, Open Problem 3 (doctoral dissertation, 2020).</li>
+        <li>Angelini, Bekos, Kindermann, and Mchedlidze, <a href="https://doi.org/10.1016/j.tcs.2022.09.019">On Mixed Linear Layouts of Series-Parallel Graphs</a> (Theoretical Computer Science 2022, open-problems section).</li>
+        <li>Förster, Kaufmann, Merker, Pupyrev, and Raftopoulou, <a href="https://doi.org/10.1007/978-3-031-38906-1_29">Linear Layouts of Bipartite Planar Graphs</a> (WADS 2023, Section 6).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The problem is in NP. With a fixed vertex order, deciding whether the edges can be partitioned into one stack and one queue reduces to 2-SAT.</li>
+        <li>Minimizing the number of mixed pages for a fixed vertex order is NP-hard, even for matchings, when the page bound is part of the input.</li>
+        <li>Recognizing 1-stack graphs is linear-time solvable, whereas recognizing 1-queue graphs is NP-complete; neither result determines the complexity of the larger (1,1)-mixed-layout class.</li>
+        <li>There exist 2-trees and bipartite planar graphs with no (1,1)-mixed layout, but recognition remains open on both classes.</li>
+        <li>Recognizing (2,1)-mixed layouts is NP-complete; this does not settle the (1,1)-mixed-layout case.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="one-rique-recognition"><p class="problem-heading"><strong>ONE-RIQUE RECOGNITION</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
+      <p>A graph is <strong>strongly one-sided subhamiltonian</strong> if it is a subgraph of a planar graph having an embedding with a Hamiltonian path <em>v</em><sub>1</sub>,…,<em>v</em><sub><em>n</em></sub> such that every non-path edge <em>v</em><sub><em>i</em></sub><em>v</em><sub><em>j</em></sub> with 1&lt;<em>i</em>&lt;<em>j</em> leaves <em>v</em><sub><em>i</em></sub> on the same side of the path.</p>
+      <p class="question"><strong>Problem.</strong> Determine the computational complexity of deciding whether riq(<em>G</em>)≤1 for a graph <em>G</em>.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bekos, Felsner, Kindermann, Kobourov, Kratochvíl, and Rutter, <a href="https://doi.org/10.1007/978-3-031-22203-0_27">The Rique-Number of Graphs</a> (GD 2022, Section 6, item (i)).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>A graph <em>G</em> satisfies riq(<em>G</em>)=1 if and only if it is planar strongly one-sided subhamiltonian.</li>
+        <li>For a fixed plane embedding, strong one-sided Hamiltonicity is testable in O(<em>n</em><sup>2</sup>) time.</li>
+        <li>For maximal planar graphs, riq(<em>G</em>)≤1 is recognizable in O(<em>n</em><sup>2</sup>) time.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="priority-queue-layout-recognition"><p class="problem-heading"><strong>PRIORITY-QUEUE LAYOUT RECOGNITION</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> For every fixed integer <em>k</em>&gt;1, determine the complexity of deciding whether pqn(<em>G</em>)≤<em>k</em>. For an edge-weighted graph ⟨<em>G</em>,<em>w</em>⟩, determine the complexity of deciding whether pqn(<em>G</em>,<em>w</em>)≤<em>k</em> when <em>k</em> is fixed or when the vertex order is not prescribed.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Di Giacomo, Didimo, Förster, Ueckerdt, and Zink, <a href="https://doi.org/10.4230/LIPIcs.WADS.2025.29">Linear Layouts of Graphs with Priority Queues</a> (WADS 2025, concluding section).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Graphs satisfying pqn(<em>G</em>)=1 have an eight-forbidden-minor characterization and are recognizable in linear time.</li>
+        <li>This universal characterization does not decide whether an arbitrary edge-weighted graph satisfies pqn(<em>G</em>,<em>w</em>)=1; for example, pqn(<em>G</em>,<em>w</em>)=1 for every graph when all edge weights are equal.</li>
+        <li>With a prescribed vertex order, deciding whether pqn(<em>G</em>,<em>w</em>)≤<em>k</em> is NP-complete when <em>k</em> is part of the input.</li>
+        <li>Priority-queue number is bounded by pathwidth but is unbounded already at treewidth 2.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="defective-queue-layout-recognition"><p class="problem-heading"><strong>DEFECTIVE QUEUE LAYOUT RECOGNITION</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> For fixed integers <em>d</em>,<em>h</em>≥1, determine the complexity of deciding whether a graph admits a <em>d</em>-defective <em>h</em>-queue layout.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bekos, Binucci, Di Giacomo, Didimo, Grilli, Pavlidi, Tappini, and Weinberger, <a href="https://doi.org/10.4230/LIPIcs.GD.2025.49">Defective Linear Layouts of Graphs (Poster Abstract)</a>, Section 4, item (i) (GD 2025).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every <em>n</em>-vertex graph with a <em>d</em>-defective <em>h</em>-queue layout satisfies an explicit linear edge bound.</li>
+        <li>The <em>d</em>-defective queue number of <em>K</em><sub><em>n</em></sub> has explicit lower and upper bounds, which coincide when <em>d</em>=1.</li>
+        <li>Outer 1-planar graphs—graphs with a 1-planar drawing in which every vertex is incident with the outer face—have 1-defective queue number 2; planar graphs have 1-defective queue number at most 33.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="dispersable-book-embedding-recognition"><p class="problem-heading"><strong>DISPERSABLE BOOK EMBEDDING RECOGNITION</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the complexity of deciding dbt(<em>G</em>)≤<em>k</em> and of deciding whether dbt(<em>G</em>)=Δ(<em>G</em>). Determine whether these problems are FPT by <em>k</em>+tw(<em>G</em>), vertex-cover number, or feedback-edge number.</p>
+      <p class="status"><strong>Related to:</strong></p>
+      <ul class="status source-list">
+        <li>Alam, Bekos, Dujmović, Gronemann, Kaufmann, and Pupyrev, <a href="https://doi.org/10.1016/j.tcs.2021.01.035">On Dispersable Book Embeddings</a> (Theoretical Computer Science 2021).</li>
+        <li>Bhore, Ganian, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.7155/jgaa.00526">Parameterized Algorithms for Book Embedding Problems</a> (JGAA 2020).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>General regular bipartite graphs need not be dispersable, even at every fixed degree at least 3.</li>
+        <li>Every cubic bipartite planar graph is dispersable.</li>
+        <li>Many special graph families have been classified, but no general recognition or parameterized-complexity classification is known.</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <section id="algorithms">
+    <h3>Algorithms and Parameterized Complexity</h3>
+    <p>A parameterized problem is <strong>fixed-parameter tractable (FPT)</strong> for parameter <em>p</em> if it is solvable in <em>f</em>(<em>p</em>)<em>n</em><sup>O(1)</sup> time, and belongs to <strong>XP</strong> if it is solvable in <em>n</em><sup><em>f</em>(<em>p</em>)</sup> time. Vertex integrity is min<sub><em>S</em>⊆<em>V</em></sub>(|<em>S</em>|+max{|<em>V</em>(<em>C</em>)|:<em>C</em> is a component of <em>G</em>−<em>S</em>}). Page width is the maximum number of edges on one page intersected by a line perpendicular to the spine.</p>
+
+    <article class="problem" id="parameterized-stack-number"><p class="problem-heading"><strong>PARAMETERIZED STACK NUMBER</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is the decision problem “sn(<em>G</em>)≤<em>k</em>?” fixed-parameter tractable parameterized by <em>k</em>+tw(<em>G</em>), or by <em>k</em>+td(<em>G</em>)?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Ganian, <a href="https://grow.sciencesconf.org/data/pages/openproblemsgrow_updated.pdf">Open Problem Session at GROW 2019</a>, Problem Set 7, Questions 7.1–7.3.</li>
+        <li>Bhore, Ganian, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.7155/jgaa.00526">Parameterized Algorithms for Book Embedding Problems</a> (JGAA 2020, conclusion).</li>
+        <li>Ganian, Montecchiani, Nöllenburg, and Zehavi, <a href="https://doi.org/10.4230/DagRep.11.6.82">Parameterized Complexity in Graph Drawing</a>, Section 4.4.</li>
+        <li>Depian, Fink, Ganian, and Surianarayanan, <a href="https://doi.org/10.4230/LIPIcs.ESA.2025.15">Linear Layouts Revisited</a> (ESA 2025, Section 6).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The problems are FPT by vertex-cover number, and more recently by vertex integrity.</li>
+        <li>The 2-page case has a single-exponential treewidth algorithm.</li>
+        <li>Minimum-page book embedding is FPT by feedback-edge number, the minimum number of edges whose deletion leaves a forest.</li>
+        <li>Every graph of treewidth at most <em>t</em> has stack number at most <em>t</em>+1, and this bound is tight for every <em>t</em>≥3; these structural bounds do not supply the general recognition algorithm.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="parameterized-queue-number"><p class="problem-heading"><strong>PARAMETERIZED QUEUE NUMBER</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Is the decision problem “qn(<em>G</em>)≤<em>k</em>?” fixed-parameter tractable parameterized by <em>k</em>+tw(<em>G</em>), or by <em>k</em>+td(<em>G</em>)?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bhore, Ganian, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.7155/jgaa.00597">Parameterized Algorithms for Queue Layouts</a> (JGAA 2022, conclusion, Questions 1–2).</li>
+        <li>Ganian, Montecchiani, Nöllenburg, and Zehavi, <a href="https://doi.org/10.4230/DagRep.11.6.82">Parameterized Complexity in Graph Drawing</a>, Section 4.4.</li>
+        <li>Ordyniak, <a href="https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume13/issue04/DagRep.13.4/DagRep.13.4.pdf">The Parameterized Complexity of Queue Number Using Structural Parameters</a>, Section 4.8.</li>
+        <li>Depian, Fink, Ganian, and Surianarayanan, <a href="https://doi.org/10.4230/LIPIcs.ESA.2025.15">Linear Layouts Revisited</a> (ESA 2025, Section 6).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Minimum queue layout is FPT by vertex integrity.</li>
+        <li>Bounded page width and a bounded number of queues yield an XP algorithm.</li>
+        <li>The special case of one queue is fixed-parameter tractable when parameterized by treedepth.</li>
+        <li>Treewidth gives an exponential combinatorial bound on queue number, but not the desired parameterized recognition algorithm.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="exact-algorithms-for-classical-layouts"><p class="problem-heading"><strong>EXACT ALGORITHMS FOR CLASSICAL LAYOUTS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Do algorithms with running time 2<sup>O(<em>n</em>)</sup> exist for computing sn(<em>G</em>) and qn(<em>G</em>) on an <em>n</em>-vertex graph <em>G</em>?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Depian, Fink, Ganian, and Surianarayanan, <a href="https://doi.org/10.4230/LIPIcs.ESA.2025.15">Linear Layouts Revisited</a> (ESA 2025, Section 6).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>One-page queue layout has a 2<sup>O(<em>n</em>)</sup>-time algorithm.</li>
+        <li>Two-page book embedding has a tight 2<sup>O(√<em>n</em>)</sup>-time algorithm under the Exponential Time Hypothesis (ETH).</li>
+        <li>For arbitrary page counts, the general 2025 method does not yield a 2<sup>O(<em>n</em>)</sup>-time algorithm.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="parameterized-stack-layout-extension"><p class="problem-heading"><strong>PARAMETERIZED STACK LAYOUT EXTENSION</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> A Stack Layout Extension instance consists of a graph <em>G</em>, a subgraph <em>H</em> with a prescribed ℓ-stack layout, and asks whether both the vertex order and page assignment extend to all of <em>G</em>. Let κ:=|V(<em>G</em>)∖V(<em>H</em>)|+|E(<em>G</em>)∖E(<em>H</em>)|. Is this problem fixed-parameter tractable parameterized by κ+ℓ?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Depian, Fink, Ganian, and Nöllenburg, <a href="https://doi.org/10.7155/jgaa.v29i3.3221">The Parameterized Complexity of Extending Stack Layouts</a> (JGAA 2026, Section 9).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The problem is FPT when only edges are missing.</li>
+        <li>It is para-NP-hard parameterized by vertex-plus-edge deletion distance—the minimum number of vertex and edge deletions needed to obtain <em>H</em> from <em>G</em>—already when <em>H</em> is obtained by deleting two vertices.</li>
+        <li>An FPT algorithm is known for κ plus page width plus ℓ.</li>
+        <li>For κ+ℓ, FPT is known when the missing vertices form an independent set.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="queue-layout-extension"><p class="problem-heading"><strong>QUEUE LAYOUT EXTENSION</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Given a graph <em>G</em>, a partial vertex order, and a partial assignment of edges to ℓ queues, determine whether these partial choices extend to an ℓ-queue layout of <em>G</em>; classify the classical and parameterized complexity of this decision problem.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Depian, Fink, Ganian, and Nöllenburg, <a href="https://doi.org/10.7155/jgaa.v29i3.3221">The Parameterized Complexity of Extending Stack Layouts</a> (JGAA 2026, Section 9).</li>
+        <li>Depian, Fink, Ganian, and Nöllenburg, <a href="https://doi.org/10.1007/978-3-032-11835-6_13">The Peculiarities of Extending Queue Layouts</a> (WG 2025, Section 7).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Ordinary Queue Layout Extension from a completely laid-out subgraph is already studied: it has NP-complete, W[1]-hard, XP, and FPT regions, and is FPT parameterized by the number of missing vertices and edges plus the number of queues.</li>
+        <li>The analogous stack-extension problem has para-NP-hard, W[1]-hard, XP, and FPT regions.</li>
+        <li>The nesting constraint in queues changes the conflict structure, so the stack algorithms do not transfer directly.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="parameterized-mixed-layouts"><p class="problem-heading"><strong>PARAMETERIZED MIXED LAYOUTS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> For fixed <em>s</em>,<em>q</em>≥1, determine whether recognizing graphs with an (<em>s</em>,<em>q</em>)-mixed layout is FPT parameterized by vertex-cover number, treedepth, or treewidth. If <em>s</em>+<em>q</em> is variable, include it in the parameter.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bhore, Ganian, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.7155/jgaa.00597">Parameterized Algorithms for Queue Layouts</a> (JGAA 2022, conclusion, item 3).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Queue layout is FPT by vertex-cover number, and one-queue layout is FPT by treedepth.</li>
+        <li>Several mixed recognition variants are NP-complete, but no comparable structural parameterized classification is known.</li>
+        <li>For a fixed vertex order, feasibility of one stack and one queue is polynomial by 2-SAT.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="kernelization-for-upward-book-thickness"><p class="problem-heading"><strong>KERNELIZATION FOR UPWARD BOOK THICKNESS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Does Upward Book Thickness parameterized by vertex-cover number admit a polynomial kernel? Which parameters larger than domination number yield FPT algorithms, possibly including parameters smaller than vertex-cover number?</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Bhore, Da Lozzo, Montecchiani, and Nöllenburg, <a href="https://doi.org/10.1016/j.ejc.2022.103662">On the Upward Book Thickness Problem: Combinatorial and Complexity Results</a> (European Journal of Combinatorics 2023, conclusion).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>The problem is FPT by vertex-cover number through a kernel of size <em>k</em><sup>O(τ)</sup>, where <em>k</em> is the page bound and τ is the vertex-cover number.</li>
+        <li>The known kernel is not polynomial in the combined parameter.</li>
+        <li>For every fixed <em>k</em>≥5, the problem remains NP-hard when domination number is O(<em>k</em>).</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="approximation-of-layout-numbers"><p class="problem-heading"><strong>APPROXIMATION OF LAYOUT NUMBERS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p>For stack number, queue number, and mixed page number, the optimization objective is to minimize the number of pages over all vertex orders and edge-to-page assignments. A <strong>ρ-approximation</strong> outputs a valid stack, queue, or mixed layout, respectively, using at most ρ times the optimal number of pages.</p>
+      <p class="question"><strong>Problem.</strong> Do these three optimization problems admit polynomial-time constant-factor approximation algorithms? Determine the best polynomial-time approximation ratio for each as a function of |V(<em>G</em>)|.</p>
+      <p class="status"><strong>Related to:</strong></p>
+      <ul class="status source-list">
+        <li>Heath and Rosenberg, <a href="https://doi.org/10.1137/0221055">Laying Out Graphs Using Queues</a> (SIAM Journal on Computing 1992).</li>
+        <li>de Col, Klute, and Nöllenburg, <a href="https://doi.org/10.1007/978-3-030-35802-0_35">Mixed Linear Layouts: Complexity, Heuristics, and Experiments</a> (GD 2019).</li>
+        <li>Agrawal, Cabello, Kaufmann, Saurabh, Sharma, Uno, and Wolff, <a href="https://doi.org/10.4230/LIPIcs.SWAT.2024.1">Eliminating Crossings in Ordered Graphs</a> (SWAT 2024).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Unless P=NP, no polynomial-time approximation ratio smaller than 3/2 is possible for stack number, and none smaller than 2 is possible for queue number.</li>
+        <li>When the vertex order is fixed, stack number has a polynomial-time O(log |V(<em>G</em>)|)-approximation and a 2<sup>|E(<em>G</em>)|</sup>|V(<em>G</em>)|<sup>O(1)</sup>-time exact algorithm.</li>
+        <li>When the vertex order is fixed, the minimum number of queues equals the size of a largest rainbow and is computable exactly in polynomial time.</li>
+        <li>For a prescribed page budget, mixed-layout heuristics study the related but different objective of minimizing conflicts; they provide no approximation guarantee for minimum mixed page number.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="dynamic-layouts"><p class="problem-heading"><strong>DYNAMIC LAYOUTS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Under vertex and edge insertions or deletions, maintain a bounded-page stack, queue, or mixed layout while minimizing recourse, defined as the number of moved vertices and reassigned edges. Determine worst-case and amortized recourse bounds and competitive ratios against the best offline layout sequence.</p>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Dynamic graph visualization has been studied extensively, with stability and preservation of the viewer’s mental map as primary objectives; planar graph stories provide a related model in which vertex positions remain fixed while the crossing-free visible edge set changes.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="coloring">
+    <h3>Coloring</h3>
+    <p>The <strong>chromatic number</strong> χ(<em>G</em>) is the minimum number of colors in a proper vertex coloring of <em>G</em>. An <em>s</em>-stack graph has stack number at most <em>s</em>, and a <em>q</em>-queue graph has queue number at most <em>q</em>.</p>
+
+    <article class="problem" id="3-coloring-circle-graphs"><p class="problem-heading"><strong>3-COLORING CIRCLE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-hard">ESTIMATED DIFFICULTY: HARD</span></span></p>
+      <p class="question"><strong>Problem.</strong> Given a graph <em>G</em> and a linear order ≺ of V(<em>G</em>), let X(<em>G</em>,≺) be the graph whose vertices are E(<em>G</em>), with two independent edges adjacent exactly when their endpoints alternate in ≺. Determine the computational complexity of deciding whether χ(X(<em>G</em>,≺))≤3; equivalently, determine the complexity of Fixed-Order 3-Stack Layout.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Dujmović and Wood, <a href="https://doi.org/10.46298/dmtcs.317">On Linear Layouts of Graphs</a> (DMTCS 2004, Section 2).</li>
+        <li>Eppstein, <a href="https://11011110.github.io/blog/2014/08/09/three-colorable-circle-graphs.html">Three-Colorable Circle Graphs and Three-Page Book Embeddings</a> (2014).</li>
+        <li>Bachmann, <a href="https://www.fim.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/rutter/abschlussarbeiten/2022-Patricia_Bachmann_MA.pdf">3-coloring Circle Graphs in Theory and Practice</a>, Chapter 6 (master’s thesis, 2022).</li>
+        <li>Bachmann, Rutter, and Stumpf, <a href="https://doi.org/10.7155/jgaa.v28i1.2991">On 3-Coloring Circle Graphs</a> (JGAA 2024, conclusion).</li>
+        <li>E S, Ganian, Lokshtanov, and Surianarayanan, <a href="https://doi.org/10.1137/1.9781611978964.6">A Quasi-Polynomial Time Algorithm for 3-Coloring Circle Graphs</a> (SOSA 2026).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Let <em>N</em>:=|E(<em>G</em>)|=|V(X(<em>G</em>,≺))|. A deterministic <em>N</em><sup>O(log <em>N</em>)</sup>-time algorithm decides 3-colorability and constructs a coloring; this is a quasi-polynomial, not polynomial, algorithm.</li>
+        <li>For a fixed spine order, assigning stacks is exactly coloring the associated circle graph.</li>
+        <li>Two colors are polynomial-time decidable.</li>
+        <li>For every fixed number of colors at least 4, the problem is NP-complete.</li>
+        <li>A 2023 reexamination identified gaps in earlier claimed solutions and restored the three-color case to open status.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="chromatic-number-of-queue-graphs"><p class="problem-heading"><strong>CHROMATIC NUMBER OF QUEUE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the maximum chromatic number of <em>q</em>-queue graphs as a function of <em>q</em>.</p>
+      <p class="status"><strong>Discussed in:</strong></p>
+      <ul class="status source-list">
+        <li>Dujmović and Wood, <a href="https://doi.org/10.46298/dmtcs.317">On Linear Layouts of Graphs</a> (2004, Section 5, Open Problem 3).</li>
+        <li>Balko and Poljak, <a href="https://doi.org/10.1016/j.disc.2022.113223">On Off-Diagonal Ordered Ramsey Numbers of Nested Matchings</a> (Discrete Mathematics 2023, Problem 5 and Corollary 8).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>Every <em>q</em>-queue graph is 4<em>q</em>-colorable, while for every <em>q</em>≥3 there is a <em>q</em>-queue graph with chromatic number at least 2<em>q</em>+2.</li>
+        <li>Every 1-queue graph is 3-colorable, and this is tight.</li>
+        <li>For <em>q</em>=2, the maximum lies between 5 and 8; it is open whether every 2-queue graph is 5-colorable.</li>
+      </ul>
+    </article>
+
+    <article class="problem" id="chromatic-number-of-stack-graphs"><p class="problem-heading"><strong>CHROMATIC NUMBER OF STACK GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-medium">ESTIMATED DIFFICULTY: MEDIUM</span></span></p>
+      <p class="question"><strong>Problem.</strong> Determine the maximum chromatic number of <em>s</em>-stack graphs as a function of <em>s</em>.</p>
+      <p class="status"><strong>Asked in:</strong></p>
+      <ul class="status source-list">
+        <li>Dujmović and Wood, <a href="https://doi.org/10.46298/dmtcs.317">On Linear Layouts of Graphs</a> (2004, Section 5, Open Problem 2).</li>
+      </ul>
+      <p><span class="label">Comments:</span></p><ul>
+        <li>For every <em>s</em>, the maximum belongs to {2<em>s</em>, 2<em>s</em>+1, 2<em>s</em>+2}; the complete graph <em>K</em><sub>2<em>s</em></sub> gives the lower bound 2<em>s</em>.</li>
+        <li>The maximum is 3 for <em>s</em>=1 and 4 for <em>s</em>=2.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="references">
+    <h3>References</h3>
+    <div class="refs">
+      <p id="ref-ABDGKP21"><strong>[ABDGKP21]</strong> Alam, Bekos, Dujmović, Gronemann, Kaufmann, and Pupyrev. <a href="https://doi.org/10.1016/j.tcs.2021.01.035">On Dispersable Book Embeddings</a>. 2021.</p>
+      <p id="ref-ABGK25"><strong>[ABGK25]</strong> Alam, Bekos, Gronemann, and Kaufmann. <a href="https://doi.org/10.4230/LIPIcs.GD.2025.9">The Page Number of Monotone Directed Acyclic Outerplanar Graphs Is Four or Five</a>. 2025.</p>
+      <p id="ref-ABGKP18"><strong>[ABGKP18]</strong> Alam, Bekos, Gronemann, Kaufmann, and Pupyrev. <a href="https://arxiv.org/abs/1803.10030">On Dispersable Book Embeddings</a>. 2018.</p>
+      <p id="ref-ABGKP20"><strong>[ABGKP20]</strong> Alam, Bekos, Gronemann, Kaufmann, and Pupyrev. <a href="https://doi.org/10.1007/s00453-020-00697-4">Queue Layouts of Planar 3-Trees</a>. 2020.</p>
+      <p id="ref-ABGKP22"><strong>[ABGKP22]</strong> Alam, Bekos, Gronemann, Kaufmann, and Pupyrev. <a href="https://doi.org/10.1016/j.tcs.2022.07.036">The Mixed Page Number of Graphs</a>. 2022.</p>
+      <p id="ref-ABGKP23"><strong>[ABGKP23]</strong> Alam, Bekos, Gronemann, Kaufmann, and Pupyrev. <a href="https://doi.org/10.1007/s00453-022-01067-y">Lazy Queue Layouts of Posets</a>. 2023.</p>
+      <p id="ref-ABKM20"><strong>[ABKM20]</strong> Angelini, Bekos, Kindermann, and Mchedlidze. <a href="https://doi.org/10.1016/j.tcs.2022.09.019">On Mixed Linear Layouts of Series-Parallel Graphs</a>. 2022.</p>
+      <p id="ref-ACKSSUW24"><strong>[ACKSSUW24]</strong> Agrawal, Cabello, Kaufmann, Saurabh, Sharma, Uno, and Wolff. <a href="https://doi.org/10.4230/LIPIcs.SWAT.2024.1">Eliminating Crossings in Ordered Graphs</a>. 2024.</p>
+      <p id="ref-AR25"><strong>[AR25]</strong> Azgor and Rahman. <a href="https://doi.org/10.1007/978-3-031-84543-7_1">On the Rique Number of Series-Parallel Graphs and Planar Bipartite Graphs</a>. 2025.</p>
+      <p id="ref-BBBDDGPW25"><strong>[BBBDDGPW25]</strong> Bekos, Binucci, Di Giacomo, Didimo, Grilli, Pavlidi, Tappini, and Weinberger. <a href="https://doi.org/10.4230/LIPIcs.GD.2025.49">Defective Linear Layouts of Graphs</a>. 2025.</p>
+      <p id="ref-BBDW17"><strong>[BBDW17]</strong> Beck, Burch, Diehl, and Weiskopf. <a href="https://doi.org/10.1111/cgf.12791">A Taxonomy and Survey of Dynamic Graph Visualization</a>. 2017.</p>
+      <p id="ref-BBKR17"><strong>[BBKR17]</strong> Bekos, Bruckdorfer, Kaufmann, and Raftopoulou. <a href="https://doi.org/10.1007/s00453-016-0203-2">The Book Thickness of 1-Planar Graphs Is Constant</a>. 2017.</p>
+      <p id="ref-BDLGGMR20"><strong>[BDLGGMR20]</strong> Bekos, Da Lozzo, Griesbach, Gronemann, Montecchiani, and Raftopoulou. <a href="https://doi.org/10.4230/LIPIcs.SoCG.2020.16">Book Embeddings of Nonplanar Graphs with Small Faces in Few Pages</a>. 2020.</p>
+      <p id="ref-BDMN22"><strong>[BDMN22]</strong> Bhore, Da Lozzo, Montecchiani, and Nöllenburg. <a href="https://arxiv.org/abs/2108.12327">On the Upward Book Thickness Problem</a>. 2022.</p>
+      <p id="ref-BFKKKR22"><strong>[BFKKKR22]</strong> Bekos, Felsner, Kindermann, Kobourov, Kratochvíl, and Rutter. <a href="https://arxiv.org/abs/2209.00424">The Rique-Number of Graphs</a>. 2022.</p>
+      <p id="ref-BGKTW22"><strong>[BGKTW22]</strong> Bonnet, Geniet, Kim, Thomassé, and Watrigant. <a href="https://doi.org/10.5070/C62257876">Twin-width II: Small Classes</a>. 2022.</p>
+      <p id="ref-BGMN20"><strong>[BGMN20]</strong> Bhore, Ganian, Montecchiani, and Nöllenburg. <a href="https://arxiv.org/abs/1908.08911">Parameterized Algorithms for Book Embedding Problems</a>. 2020.</p>
+      <p id="ref-BGMN20Q"><strong>[BGMN20Q]</strong> Bhore, Ganian, Montecchiani, and Nöllenburg. <a href="https://arxiv.org/abs/2008.08288">Parameterized Algorithms for Queue Layouts</a>. 2022.</p>
+      <p id="ref-BGR23"><strong>[BGR23]</strong> Bekos, Gronemann, and Raftopoulou. <a href="https://doi.org/10.1007/s00453-022-01037-4">An Improved Upper Bound on the Queue Number of Planar Graphs</a>. 2023.</p>
+      <p id="ref-BGTT22"><strong>[BGTT22]</strong> Bonnet, Geniet, Tessera, and Thomassé. <a href="https://arxiv.org/abs/2204.12330">Twin-width VII: Groups</a>. 2022.</p>
+      <p id="ref-BK79"><strong>[BK79]</strong> Bernhart and Kainen. <a href="https://doi.org/10.1016/0095-8956(79)90021-2">The Book Thickness of a Graph</a>. 1979.</p>
+      <p id="ref-BKKPRU20"><strong>[BKKPRU20]</strong> Bekos, Kaufmann, Klute, Pupyrev, Raftopoulou, and Ueckerdt. <a href="https://doi.org/10.20382/jocg.v11i1a12">Four Pages Are Indeed Necessary for Planar Graphs</a>. 2020.</p>
+      <p id="ref-BKXR23"><strong>[BKXR23]</strong> Bekos, Kaufmann, Pavlidi, and Rieger. <a href="https://arxiv.org/abs/2306.15395">On the Deque and Rique Numbers of Complete and Complete Bipartite Graphs</a>. 2023.</p>
+      <p id="ref-Bla03"><strong>[Bla03]</strong> Blankenship. <a href="https://doi.org/10.31390/gradschool_dissertations.3734">Book Embeddings of Graphs</a>. Ph.D. thesis, 2003.</p>
+      <p id="ref-BP23"><strong>[BP23]</strong> Balko and Poljak. <a href="https://doi.org/10.1016/j.disc.2022.113223">On Off-Diagonal Ordered Ramsey Numbers of Nested Matchings</a>. 2023.</p>
+      <p id="ref-Bra20"><strong>[Bra20]</strong> Brandenburg. <a href="https://dblp.org/rec/journals/corr/abs-2012-06874.html?view=bibtex">Book Embeddings of <em>k</em>-Map Graphs</a>. 2020.</p>
+      <p id="ref-Bra23"><strong>[Bra23]</strong> Brandenburg. <a href="https://arxiv.org/abs/2312.15786">Embedding 1-Planar Graphs in Ten Pages</a>. 2023.</p>
+      <p id="ref-BRS23"><strong>[BRS23]</strong> Bachmann, Rutter, and Stumpf. <a href="https://doi.org/10.1007/978-3-031-49272-3_11">On 3-Coloring Circle Graphs</a>. 2023.</p>
+      <p id="ref-CKLLW26"><strong>[CKLLW26]</strong> Chaplick, Kryven, Liotta, Löffler, and Wolff. <a href="https://doi.org/10.57717/cgt.v5i1.61">Beyond Outerplanarity</a>. 2026.</p>
+      <p id="ref-CLR87"><strong>[CLR87]</strong> Chung, Leighton, and Rosenberg. <a href="https://doi.org/10.1137/0608002">Embedding Graphs in Books: A Layout Problem with Applications to VLSI Design</a>. 1987.</p>
+      <p id="ref-CP92"><strong>[CP92]</strong> Capoyleas and Pach. <a href="https://doi.org/10.1016/0095-8956(92)90003-G">A Turán-Type Theorem on Chords of a Convex Polygon</a>. 1992.</p>
+      <p id="ref-Dav22"><strong>[Dav22]</strong> Davies. <a href="https://doi.org/10.1090/proc/16044">Improved Bounds for Colouring Circle Graphs</a>. 2022.</p>
+      <p id="ref-DC19"><strong>[DC19]</strong> de Col. <a href="https://doi.org/10.34726/hss.2019.60623">Algorithms and Drawings for Mixed Linear Layouts of Graphs</a>. Diploma thesis, 2019.</p>
+      <p id="ref-DEHMW22"><strong>[DEHMW22]</strong> Dujmović, Eppstein, Hickingbotham, Morin, and Wood. <a href="https://doi.org/10.1007/s00493-021-4585-7">Stack-Number Is Not Bounded by Queue-Number</a>. 2022.</p>
+      <p id="ref-DF18"><strong>[DF18]</strong> Dujmović and Frati. <a href="https://doi.org/10.7155/jgaa.00454">Stack and Queue Layouts via Layered Separators</a>. 2018.</p>
+      <p id="ref-DFGN24"><strong>[DFGN24]</strong> Depian, Fink, Ganian, and Nöllenburg. <a href="https://doi.org/10.4230/LIPIcs.GD.2024.12">The Parameterized Complexity of Extending Stack Layouts</a>. 2024.</p>
+      <p id="ref-DFGS25"><strong>[DFGS25]</strong> Depian, Fink, Ganian, and Surianarayanan. <a href="https://doi.org/10.4230/LIPIcs.ESA.2025.15">Linear Layouts Revisited: Stacks, Queues, and Exact Algorithms</a>. 2025.</p>
+      <p id="ref-DJMMUW20"><strong>[DJMMUW20]</strong> Dujmović, Joret, Micek, Morin, Ueckerdt, and Wood. <a href="https://doi.org/10.1145/3385731">Planar Graphs Have Bounded Queue-Number</a>. 2020.</p>
+      <p id="ref-DKN19"><strong>[DKN19]</strong> de Col, Klute, and Nöllenburg. <a href="https://doi.org/10.1007/978-3-030-35802-0_35">Mixed Linear Layouts: Complexity, Heuristics, and Experiments</a>. 2019.</p>
+      <p id="ref-DMW05"><strong>[DMW05]</strong> Dujmović, Morin, and Wood. <a href="https://doi.org/10.1137/S0097539702416141">Layout of Graphs with Bounded Tree-Width</a>. 2005.</p>
+      <p id="ref-DPS14"><strong>[DPS14]</strong> de Klerk, Pasechnik, and Salazar. <a href="https://doi.org/10.1016/j.dam.2013.11.001">Book Drawings of Complete Bipartite Graphs</a>. 2014.</p>
+      <p id="ref-DPW04"><strong>[DPW04]</strong> Dujmović, Pór, and Wood. <a href="https://doi.org/10.46298/dmtcs.315">Track Layouts of Graphs</a>. 2004.</p>
+      <p id="ref-DW04"><strong>[DW04]</strong> Dujmović and Wood. <a href="https://doi.org/10.46298/dmtcs.317">On Linear Layouts of Graphs</a>. 2004.</p>
+      <p id="ref-DW05"><strong>[DW05]</strong> Dujmović and Wood. <a href="https://doi.org/10.46298/dmtcs.346">Stacks, Queues and Tracks: Layouts of Graph Subdivisions</a>. 2005.</p>
+      <p id="ref-DW07"><strong>[DW07]</strong> Dujmović and Wood. <a href="https://doi.org/10.1007/s00454-007-1318-7">Graph Treewidth and Geometric Thickness Parameters</a>. 2007.</p>
+      <p id="ref-DW11"><strong>[DW11]</strong> Dujmović and Wood. <a href="https://doi.org/10.46298/dmtcs.550">On the Book Thickness of k-Trees</a>. 2011.</p>
+      <p id="ref-EGLS26"><strong>[EGLS26]</strong> E S, Ganian, Lokshtanov, and Surianarayanan. <a href="https://doi.org/10.1137/1.9781611978964.6">A Quasi-Polynomial Time Algorithm for 3-Coloring Circle Graphs</a>. 2026.</p>
+      <p id="ref-EHMNSW24"><strong>[EHMNSW24]</strong> Eppstein, Hickingbotham, Merker, Norin, Seweryn, and Wood. <a href="https://doi.org/10.1007/s00454-022-00478-6">Three-Dimensional Graph Products with Unbounded Stack-Number</a>. 2024.</p>
+      <p id="ref-End97"><strong>[End97]</strong> Endo. <a href="https://doi.org/10.1016/S0012-365X(96)00144-6">The Pagenumber of Toroidal Graphs Is at Most Seven</a>. 1997.</p>
+      <p id="ref-ENO97"><strong>[ENO97]</strong> Enomoto, Nakamigawa, and Ota. <a href="https://doi.org/10.1006/jctb.1997.1773">On the Pagenumber of Complete Bipartite Graphs</a>. 1997.</p>
+      <p id="ref-FFRV13"><strong>[FFRV13]</strong> Frati, Fulek, and Ruiz-Vargas. <a href="https://doi.org/10.7155/jgaa.00292">On the Page Number of Upward Planar Directed Acyclic Graphs</a>. 2013.</p>
+      <p id="ref-FKMPR23"><strong>[FKMPR23]</strong> Förster, Kaufmann, Merker, Pupyrev, and Raftopoulou. <a href="https://doi.org/10.1007/978-3-031-38906-1_29">Linear Layouts of Bipartite Planar Graphs</a>. 2023.</p>
+      <p id="ref-FMUV21"><strong>[FMUV21]</strong> Felsner, Merker, Ueckerdt, and Valtr. <a href="https://arxiv.org/abs/2108.05112">Linear Layouts of Complete Graphs</a>. 2021.</p>
+      <p id="ref-FUW21"><strong>[FUW21]</strong> Felsner, Ueckerdt, and Wille. <a href="https://arxiv.org/abs/2108.09994">On the Queue-Number of Partial Orders</a>. 2021.</p>
+      <p id="ref-GH01"><strong>[GH01]</strong> Ganley and Heath. <a href="https://doi.org/10.1016/S0166-218X(00)00178-5">The Pagenumber of k-Trees is O(k)</a>. 2001.</p>
+      <p id="ref-GHY25"><strong>[GHY25]</strong> Geng, Hao, and Yang. <a href="https://doi.org/10.1016/j.dam.2025.04.056">Queue Layouts on Folded Hypercubes</a>. 2025.</p>
+      <p id="ref-GHY26"><strong>[GHY26]</strong> Geng, Hao, and Yang. <a href="https://doi.org/10.1016/j.dam.2026.02.022">On the Stack Layouts of Toroidal Grids</a>. 2026.</p>
+      <p id="ref-GMOPR24"><strong>[GMOPR24]</strong> Ganian, Müller, Ordyniak, Paesani, and Rychlicki. <a href="https://arxiv.org/abs/2404.14087">A Tight Subexponential-Time Algorithm for Two-Page Book Embedding</a>. 2024.</p>
+      <p id="ref-GSV12"><strong>[GSV12]</strong> Gregor, Škrekovski, and Vukašinović. <a href="https://doi.org/10.1137/100813865">Queue Layouts of Hypercubes</a>. 2012.</p>
+      <p id="ref-Has09"><strong>[Has09]</strong> Hasunuma. <a href="https://doi.org/10.1016/j.dam.2008.10.008">Improved Book-Embeddings of Incomplete Hypercubes</a>. 2009.</p>
+      <p id="ref-Hau23"><strong>[Hau23]</strong> Haun. <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-haun-23.pdf">Mixed Page Number of Planar Directed Acyclic Graphs</a>. Bachelor’s thesis, 2023.</p>
+      <p id="ref-HH07"><strong>[HH07]</strong> Hasunuma and Hirota. <a href="https://doi.org/10.1016/j.ipl.2007.05.006">An Improved Upper Bound on the Queuenumber of the Hypercube</a>. 2007.</p>
+      <p id="ref-HI92"><strong>[HI92]</strong> Heath and Istrail. <a href="https://doi.org/10.1145/146637.146643">The Pagenumber of Genus g Graphs Is O(g)</a>. 1992.</p>
+      <p id="ref-HLR92"><strong>[HLR92]</strong> Heath, Leighton, and Rosenberg. <a href="https://doi.org/10.1137/0405031">Comparing Queues and Stacks as Machines for Laying Out Graphs</a>. 1992.</p>
+      <p id="ref-HMP25"><strong>[HMP25]</strong> Haun, Merker, and Pupyrev. <a href="https://doi.org/10.4230/LIPIcs.STACS.2025.45">Forbidden Patterns in Mixed Linear Layouts</a>. 2025.</p>
+      <p id="ref-HP97"><strong>[HP97]</strong> Heath and Pemmaraju. <a href="https://doi.org/10.1137/S0895480193252380">Stack and Queue Layouts of Posets</a>. 1997.</p>
+      <p id="ref-HR92"><strong>[HR92]</strong> Heath and Rosenberg. <a href="https://doi.org/10.1137/0221055">Laying Out Graphs Using Queues</a>. 1992.</p>
+      <p id="ref-HW24"><strong>[HW24]</strong> Hickingbotham and Wood. <a href="https://doi.org/10.1137/22M1540296">Shallow Minors, Graph Products, and Beyond-Planar Graphs</a>. 2024.</p>
+      <p id="ref-JMU22"><strong>[JMU22]</strong> Jungeblut, Merker, and Ueckerdt. <a href="https://doi.org/10.1137/1.9781611977073.42">A Sublinear Bound on the Page Number of Upward Planar Graphs</a>. 2022.</p>
+      <p id="ref-JMU25"><strong>[JMU25]</strong> Jungeblut, Merker, and Ueckerdt. <a href="https://doi.org/10.46298/theoretics.25.25">Directed Acyclic Outerplanar Graphs Have Constant Stack Number</a>. 2025.</p>
+      <p id="ref-KHT89"><strong>[KHT89]</strong> Konoe, Hagihara, and Tokura. <a href="https://doi.org/10.1002/scj.4690200404">Page-Number of Hypercubes and Cube-Connected Cycles</a>. 1989.</p>
+      <p id="ref-KJO24"><strong>[KJO24]</strong> Kainen, Joslin, and Overbay. <a href="https://doi.org/10.7155/jgaa.v28i1.2941">On Dispersability of Some Circulant Graphs</a>. 2024.</p>
+      <p id="ref-KKPU25"><strong>[KKPU25]</strong> Katheder, Kaufmann, Pupyrev, and Ueckerdt. <a href="https://arxiv.org/abs/2409.17776">Transforming Stacks into Queues: Mixed and Separated Layouts of Graphs</a>. 2025.</p>
+      <p id="ref-KMN17"><strong>[KMN17]</strong> Klawitter, Mchedlidze, and Nöllenburg. <a href="https://arxiv.org/abs/1708.09221">Experimental Evaluation of Book Drawing Algorithms</a>. 2017.</p>
+      <p id="ref-KMU18"><strong>[KMU18]</strong> Knauer, Micek, and Ueckerdt. <a href="https://arxiv.org/abs/1806.04489">The Queue-Number of Posets of Bounded Width or Height</a>. 2018.</p>
+      <p id="ref-KO21"><strong>[KO21]</strong> Kainen and Overbay. <a href="https://arxiv.org/abs/2107.04728">Cubic Planar Bipartite Graphs Are Dispersable</a>. 2021 preprint.</p>
+      <p id="ref-Leu23"><strong>[Leu23]</strong> Leung. <a href="https://arxiv.org/abs/2303.15660">Graphs with Queue Number Three and Unbounded Stack Number</a>. 2023 preprint.</p>
+      <p id="ref-Mal94"><strong>[Mal94]</strong> Malitz. <a href="https://doi.org/10.1006/jagm.1994.1028">Genus g Graphs Have Pagenumber O(√g)</a>. 1994.</p>
+      <p id="ref-Mal94E"><strong>[Mal94E]</strong> Malitz. <a href="https://doi.org/10.1006/jagm.1994.1027">Graphs with E Edges Have Pagenumber O(√E)</a>. 1994.</p>
+      <p id="ref-Mer20"><strong>[Mer20]</strong> Merker. <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ma-merker-20.pdf">Ordered Covering Numbers</a>. Master's thesis, 2020.</p>
+      <p id="ref-Moh98"><strong>[Moh98]</strong> Mohar. <a href="https://doi.org/10.1016/S0012-365X(97)00144-1">On the Orientable Genus of Graphs with Bounded Nonorientable Genus</a>. 1998.</p>
+      <p id="ref-MS09"><strong>[MS09]</strong> Mchedlidze and Symvonis. <a href="https://doi.org/10.1007/978-3-642-10631-6_89">Crossing-Free Acyclic Hamiltonian Path Completion for Planar st-Digraphs</a>. 2009.</p>
+      <p id="ref-MU19"><strong>[MU19]</strong> Merker and Ueckerdt. <a href="https://arxiv.org/abs/1907.09994">Local and Union Page Numbers</a>. 2019.</p>
+      <p id="ref-MU20"><strong>[MU20]</strong> Merker and Ueckerdt. <a href="https://arxiv.org/abs/2008.05392">The Local Queue Number of Graphs with Bounded Treewidth</a>. 2020.</p>
+      <p id="ref-MWW88"><strong>[MWW88]</strong> Muder, Weaver, and West. <a href="https://doi.org/10.1002/jgt.3190120403">Pagenumber of Complete Bipartite Graphs</a>. 1988.</p>
+      <p id="ref-NOO12"><strong>[NOO12]</strong> Nakamoto, Ota, and Ozeki. <a href="https://doi.org/10.1137/100794651">Book Embedding of Toroidal Bipartite Graphs</a>. 2012.</p>
+      <p id="ref-NOW12"><strong>[NOW12]</strong> Nešetřil, Ossona de Mendez, and Wood. <a href="https://doi.org/10.1016/j.ejc.2011.09.008">Characterisations and Examples of Graph Classes with Bounded Expansion</a>. 2012.</p>
+      <p id="ref-NP23"><strong>[NP23]</strong> Nöllenburg and Pupyrev. <a href="https://doi.org/10.1007/978-3-031-49272-3_10">On Families of Planar DAGs with Constant Stack Number</a>. 2023.</p>
+      <p id="ref-OJK25"><strong>[OJK25]</strong> Overbay, Joslin, and Kainen. <a href="https://doi.org/10.26493/2590-9770.1799.53e">All Bipartite Circulants Are Dispersable</a>. 2025.</p>
+      <p id="ref-ONN19"><strong>[ONN19]</strong> Ozeki, Nakamoto, and Nozawa. <a href="https://doi.org/10.1137/16M1076174">Book Embedding of Graphs on the Projective Plane</a>. 2019.</p>
+      <p id="ref-Pai26"><strong>[Pai26]</strong> Pai. <a href="https://doi.org/10.1016/j.dam.2025.11.024">An Improved Upper Bound on the Queue Number of the Folded Hypercube</a>. 2026.</p>
+      <p id="ref-PCW10"><strong>[PCW10]</strong> Pai, Chang, and Wang. <a href="https://doi.org/10.1016/j.disc.2009.10.017">A New Upper Bound on the Queuenumber of Hypercubes</a>. 2010.</p>
+      <p id="ref-PQ25"><strong>[PQ25]</strong> Di Giacomo, Didimo, Förster, Ueckerdt, and Zink. <a href="https://doi.org/10.4230/LIPIcs.WADS.2025.29">Linear Layouts of Graphs with Priority Queues</a>. 2025.</p>
+      <p id="ref-Pup18M"><strong>[Pup18M]</strong> Pupyrev. <a href="https://doi.org/10.1007/978-3-319-73915-1_17">Mixed Linear Layouts of Planar Graphs</a>. 2018.</p>
+      <p id="ref-Pup20P"><strong>[Pup20P]</strong> Pupyrev. <a href="https://arxiv.org/abs/2007.15102">Book Embeddings of Graph Products</a>. 2020.</p>
+      <p id="ref-Pup20T"><strong>[Pup20T]</strong> Pupyrev. <a href="https://doi.org/10.7155/jgaa.00536">Improved Bounds for Track Numbers of Planar Graphs</a>. 2020.</p>
+      <p id="ref-Pup23"><strong>[Pup23]</strong> Pupyrev. <a href="https://arxiv.org/abs/2208.12802">Queue Layouts of Two-Dimensional Posets</a>. 2023.</p>
+      <p id="ref-Sch22"><strong>[Sch22]</strong> Scherzer. <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-scherzer-22.pdf">Forest Stack Layouts</a>. Bachelor's thesis, 2022.</p>
+      <p id="ref-SLL21"><strong>[SLL21]</strong> Shao, Liu, and Li. <a href="https://arxiv.org/abs/2107.00907">Bipartite Cubic Planar Graphs Are Dispersable</a>. 2021.</p>
+      <p id="ref-Spe13"><strong>[Spe13]</strong> Sperfeld. <a href="https://doi.org/10.1016/j.disc.2013.04.028">On the Page Number of Complete Odd-Partite Graphs</a>. 2013.</p>
+      <p id="ref-W02"><strong>[W02]</strong> Wood. <a href="https://doi.org/10.1007/3-540-36206-1_31">Queue Layouts, Tree-Width, and Three-Dimensional Graph Drawing</a>. 2002.</p>
+      <p id="ref-W08"><strong>[W08]</strong> Wood. <a href="https://doi.org/10.46298/dmtcs.434">Bounded-Degree Graphs Have Arbitrarily Large Queue-Number</a>. 2008.</p>
+      <p id="ref-W17"><strong>[W17]</strong> Wiechert. <a href="https://doi.org/10.37236/6429">On the Queue-Number of Graphs with Bounded Tree-Width</a>. 2017.</p>
+      <p id="ref-Wes04"><strong>[Wes04]</strong> West. <a href="https://dwest.web.illinois.edu/regs/04rpt.pdf">Report on REGS on Extremal Problems in Combinatorics</a>. 2004.</p>
+      <p id="ref-Woo24"><strong>[Woo24]</strong> Wood. <a href="https://mathstodon.xyz/@DavidWood/113251789256236855">Post on Book Thickness and Minor-Closed Classes</a>. 2024.</p>
+      <p id="ref-Yan20"><strong>[Yan20]</strong> Yannakakis. <a href="https://doi.org/10.1016/j.jctb.2020.05.008">Planar Graphs That Need Four Pages</a>. 2020.</p>
+      <p id="ref-Yan89"><strong>[Yan89]</strong> Yannakakis. <a href="https://doi.org/10.1016/0022-0000(89)90032-9">Embedding Planar Graphs in Four Pages</a>. 1989.</p>
+    </div>
+  </section>
+</main>
+<script>
+  // One citation-key array per partial-result bullet, in displayed order.
+  const bulletCitations = {
+    "stack-number-of-k-planar-graphs":[["DF18"],["BBKR17","Bra20"],["BDLGGMR20"]],
+    "stack-number-of-optimal-1-planar-graphs":[["Bra23"],["Bra23"]],
+    "twist-number-of-planar-graphs":[["Yan89"],["CKLLW26"],["Dav22"],["CP92"]],
+    "stack-number-of-klein-bottle-graphs":[["Yan89","BKKPRU20","ONN19","End97"],["HI92","ONN19"],["Bla03","Woo24"],["Mal94","Moh98"]],
+    "stack-number-of-complete-bipartite-graphs":[["BK79"],["ENO97"],["ENO97"],["DPS14"]],
+    "stack-number-of-cartesian-products":[["Has09","Pup20P"],["BK79","Pup20P"],["KHT89"],["BK79","Mal94E"],["CLR87"]],
+    "stack-number-of-odd-toroidal-grids":[["GHY26"],["GHY26","KHT89"],["GHY26"],["GHY26"]],
+    "stack-number-of-bipartite-toroidal-graphs":[["NOO12"],["NOO12"]],
+    "queue-number-of-planar-graphs":[["ABGKP20"],["DJMMUW20"],["BGR23"]],
+    "queue-number-of-planar-3-trees":[["ABGKP20"],["ABGKP20"],["ABGKP20","BGR23"]],
+    "queue-number-of-k-trees":[["DMW05"],["DMW05"],["W17"],["W17"],["W02"]],
+    "queue-number-of-hypercubes":[["GSV12"],["GSV12"],["HR92","HH07","PCW10"],["GHY25","Pai26"]],
+    "polynomial-expansion-and-queue-number":[["NOW12"],["DJMMUW20"],["HW24"],["DEHMW22"]],
+    "queue-number-of-bipartite-planar-graphs":[["FKMPR23"],["FKMPR23"],["FKMPR23"]],
+    "sparse-twin-width-and-queue-number":[["BGKTW22"],["BGKTW22","BGTT22"],["DEHMW22","BGKTW22"]],
+    "queue-number-vs-stack-number":[["HLR92","DJMMUW20"],["DW05","KKPU25"],["KKPU25","W08"],["DEHMW22","EHMNSW24"]],
+    "stack-number-of-2-queue-graphs":[["HLR92"],["DEHMW22"],["Leu23"]],
+    "characterization-of-mixed-layouts":[["HMP25"],["HMP25"],["HMP25"]],
+    "mixed-page-number-of-planar-graphs":[["Yan89","Yan20","ABGKP20","Pup18M"],["Pup18M","ABKM20"],["Pup18M","ABKM20","FKMPR23"]],
+    "mixed-page-number-of-complete-graphs":[["ABGKP22"],["ABGKP22"]],
+    "mixed-page-number-of-complete-bipartite-graphs":[["ABGKP22"],["ABGKP22","HR92"],["ABGKP22"]],
+    "1-stack-2-queue-layouts-of-2-trees":[["ABKM20"],["ABKM20"]],
+    "forest-stack-number-vs-stack-number":[["Sch22"],["Sch22"],["Sch22"],["Sch22"]],
+    "forest-stack-number-of-complete-bipartite-graphs":[["Sch22"],["Sch22","ENO97"],["Sch22"],["Sch22"],["BK79","ENO97"]],
+    "local-and-union-stack-numbers-of-planar-graphs":[["MU19","Yan89"],["BKKPRU20","Yan20"]],
+    "local-stack-number-of-k-trees":[["MU19","DW07"],["MU19"],["DW07"]],
+    "local-queue-number-of-k-trees":[["HR92"],["MU20"],["MU20"],["MU20"]],
+    "local-queue-number-of-planar-graphs":[["MU20"],["MU20"],["ABGKP20","MU20"]],
+    "union-stack-number-of-complete-graphs":[["FMUV21"],["FMUV21"],["FMUV21"],["FMUV21"]],
+    "dispersable-book-thickness-of-planar-bipartite-graphs":[["BK79"],["ABDGKP21","KO21","SLL21"],["ABDGKP21","Yan20"],["ABDGKP21"]],
+    "dispersable-book-thickness-of-vertex-transitive-graphs":[["OJK25"],["ABDGKP21"],["ABDGKP21"]],
+    "local-and-union-layouts-of-complete-bipartite-graphs":[["MU19"],["FMUV21"],["ENO97","DPS14"]],
+    "track-number-of-planar-graphs":[["DJMMUW20","Pup20T"],["Pup20T"],["DJMMUW20","Pup20T"],["Pup20T"]],
+    "track-number-of-planar-3-trees":[["Pup20T"],["DMW05","Pup20T"],["Pup20T"]],
+    "track-number-of-k-trees":[["W17","Pup20T"],["DMW05","Mer20"],["Mer20"],["Pup20T"]],
+    "track-number-vs-queue-number":[["DPW04"],["DPW04"],["DPW04"],["DMW05","DPW04"]],
+    "mixed-page-number-of-upward-planar-dags":[["Hau23"],["HP97"],["Hau23"],["Hau23","HMP25"]],
+    "stack-number-of-upward-planar-dags":[["JMU22"],["JMU22"],["JMU25","ABGK25"],["MS09","NP23"],["NP23"]],
+    "stack-number-of-upward-planar-2-trees":[["JMU25","ABGK25"],["JMU25"],["NP23","JMU25"],["JMU22"]],
+    "stack-number-of-planar-posets":[["Mer20","NP23"],["JMU22"],["MS09","NP23"]],
+    "stack-number-of-outerplanar-dags":[["NP23","JMU25"],["JMU25"],["ABGK25"]],
+    "queue-number-vs-width-for-planar-posets":[["KMU18"],["KMU18"],["KMU18"],["FUW21"]],
+    "queue-number-of-two-dimensional-posets":[["Pup23"],["Pup23"],["Pup23"],["FUW21","Pup23"]],
+    "queue-number-of-planar-posets":[["HP97","FUW21"],["KMU18"],["FUW21"]],
+    "rique-number-of-complete-graphs":[["BFKKKR22","BKXR23"],["BKXR23"],["BKXR23"]],
+    "rique-number-of-planar-graphs":[["BFKKKR22","BKXR23"],["BFKKKR22"],["AR25"]],
+    "priority-queue-number-of-complete-graphs":[["PQ25"],["PQ25"]],
+    "priority-queue-number-of-outerplanar-graphs":[["PQ25"],["PQ25"],["PQ25"]],
+    "density-of-priority-queue-graphs":[["PQ25"],["PQ25"]],
+    "2-queue-graph-recognition":[["HR92"],["HR92"],["DC19","DKN19"],["DFGS25"]],
+    "1-stack-1-queue-recognition":[["DKN19","ABGKP22"],["ABGKP22"],["BK79","HR92"],["ABKM20","FKMPR23"],["DKN19"]],
+    "3-coloring-circle-graphs":[["EGLS26"],["BRS23"],["BRS23"],["BRS23"],["BRS23"]],
+    "queue-layout-extension":[["DFGN24"],["DFGN24"],["DFGN24"]],
+    "one-rique-recognition":[["BFKKKR22"],["BFKKKR22"],["BFKKKR22"]],
+    "priority-queue-layout-recognition":[["PQ25"],["PQ25"],["PQ25"],["PQ25"]],
+    "defective-queue-layout-recognition":[["BBBDDGPW25"],["BBBDDGPW25"],["BBBDDGPW25"]],
+    "dispersable-book-embedding-recognition":[["ABDGKP21"],["SLL21"],["ABDGKP21","KJO24"]],
+    "parameterized-stack-number":[["BGMN20","DFGS25"],["GMOPR24"],["GMOPR24"],["GH01","DW11"]],
+    "parameterized-queue-number":[["DFGS25"],["DFGS25"],["BGMN20Q"],["W17","BGMN20Q"]],
+    "exact-algorithms-for-classical-layouts":[["DFGS25"],["GMOPR24"],["DFGS25"]],
+    "parameterized-stack-layout-extension":[["DFGN24"],["DFGN24"],["DFGN24"],["DFGN24"]],
+    "parameterized-mixed-layouts":[["BGMN20Q"],["DKN19"],["ABGKP22"]],
+    "kernelization-for-upward-book-thickness":[["BDMN22"],["BDMN22"],["BDMN22"]],
+    "approximation-of-layout-numbers":[["HR92"],["ACKSSUW24"],["HR92"],["DKN19"]],
+    "dynamic-layouts":[["BBDW17"]],
+    "chromatic-number-of-queue-graphs":[["DW04","BP23"],["DW04"],["DW04","BP23"]],
+    "chromatic-number-of-stack-graphs":[["DW04"],["DW04"]]
+  };
+  for (const [problemId, citations] of Object.entries(bulletCitations)) {
+    const problem = document.getElementById(problemId);
+    const commentsLabel = [...problem.querySelectorAll(".label")].find(label => label.textContent.trim() === "Comments:");
+    const commentsList = commentsLabel?.closest("p")?.nextElementSibling;
+    const bullets = commentsList ? commentsList.querySelectorAll(":scope > li") : [];
+    bullets.forEach((bullet, index) => {
+      const span = document.createElement("span");
+      span.className = "cites";
+      for (const key of citations[index]) {
+        const a = document.createElement("a");
+        a.href = `#ref-${key}`;
+        a.textContent = `[${key}]`;
+        const reference = document.getElementById(`ref-${key}`);
+        if (reference) {
+          const tooltip = reference.textContent
+            .replace(`[${key}]`, "")
+            .replace(/\s+/g, " ")
+            .trim();
+          a.title = tooltip;
+          a.setAttribute("aria-label", `Reference ${key}: ${tooltip}`);
+        }
+        span.append(" ", a);
+      }
+      bullet.append(span);
+    });
+  }
+</script>
+</body>
+</html>

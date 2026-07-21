@@ -1,13 +1,11 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-"http://www.w3.org/TR/html4/loose.dtd">
-
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<!doctype html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <title>Open Problmes</title>
-    <meta name="title" content="Open Problmes">
+    <title>Open Problems</title>
+    <meta name="title" content="Open Problems">
     <meta name="keywords" content="graph, open problems">
 
     <link type="image/ico" rel="shortcut icon" href="static/img/favicon.ico" />
@@ -36,107 +34,8 @@
 </h3>
 
 <p class="text-justify">
-In a total order of the vertices of a graph, two edges with no endpoint in common can be crossing, nested, or disjoint.
-A k-stack (respectively, k-queue) layout of a graph consists of a total order of the vertices, and a partition of
-the edges into k sets of pairwise non-crossing (respectively, non-nested) edges. This <a href="https://spupyrev.github.io/linearlayouts.html">page</a>
-contains a detailed overview of open problems in the field. My favourite ones are as follows:
+See <a href="layoutproblems.html">Open Problems in Linear Graph Layouts</a> for the current collection.
 </p>
-
-<h6>Stack Layouts:</h6>
-
-<ol class="ol-numbered" style="--prefix: 'S'">
-  <li>
-    Forest stack layout requires every page to be a forest. Confirm or reject a conjecture that every graph with stack number s admits
-    a forest stack layout on (s+1) pages.
-    <div>
-      See <a href="https://i11www.iti.kit.edu/_media/teaching/theses/ba-scherzer-22.pdf">[Sch22]</a>.
-    </div>
-  </li>
-
-  <li>
-    Do k-planar graphs (\(k \ge 2\)) have bounded stack number? This is known for 1-planar graphs, and the best current upper bound is \(O(\log n)\).
-    <div>
-      Analysing 2-planar graphs is the natural first step.
-    </div>
-  </li>
-
-  <li>
-    Do upward planar acyclic digraphs have bounded stack number? This is known for certain families of planar graphs.
-    <div>
-      See <a href="http://jgaa.info/accepted/2013/FratiFulekRuizVargas2013.17.3.pdf">[FFRV13]</a>,
-      <a href="https://epubs.siam.org/doi/10.1137/22M1522450">[JMU23]</a>
-      <a href="https://link.springer.com/chapter/10.1007/978-3-031-49272-3_10">[NP19]</a>.
-    </div>
-  </li>
-
-  <li>
-    Do graphs embeddable on a Klein bottle have bounded stack number?
-    <div>
-      See <a href="https://mathstodon.xyz/@DavidWood/113251789256236855">[Wood]</a>.
-    </div>
-  </li>
-
-  <li>
-    What is the stack number of complete bipartite graphs?
-    <div>
-      See <a href="https://www.sciencedirect.com/science/article/pii/S0012365X1300201X">[Spe13]</a>,
-          <a href="https://www.sciencedirect.com/science/article/pii/S0095895697917731">[ENO13]</a>.
-    </div>
-  </li>
-
-</ol>
-
-<h6>Queue Layouts:</h6>
-
-<ol class="ol-numbered" style="--prefix: 'Q'">
-
-  <li>
-    Reduce the gap between the lower bound of 4 and the upper bound of 49 for the queue number of planar graphs.
-    <div>
-      See <a href="https://dl.acm.org/doi/abs/10.1145/3385731">[DJMMUW19]</a> for the basic algorithm,
-      and <a href="https://link.springer.com/article/10.1007/s00453-022-01037-4">[BGR23]</a> for an attempt to improve it (some arguments missing).
-    </div>
-  </li>
-
-  <li>
-    Is the queue number of graphs with treewidth k (aka k-trees) bounded by O(poly(k))? The known upper bound is 2<sup>k</sup> - 1 and lower bound is k + 1.
-    <div>
-      The question might be interesting for subclasses of k-trees, e.g., simple k-tree, 4-trees, k-caterpillars etc.
-    </div>
-  </li>
-
-</ol>
-
-
-<h6>Mixed Layouts:</h6>
-
-<ol class="ol-numbered" style="--prefix: 'M'">
-  <li>
-    Is there a function <i>f</i> such that qn(G) &le; <i>f</i>(sn(G)) for all graphs?
-    <div>
-      A possibly easier first questions is: Do cubic graphs with mixed 1-stack 1-queue layouts have a constant queue number?
-      See <a href="https://arxiv.org/abs/2409.17776">[KKPU25]</a> for latest on the topic.
-    </div>
-  </li>
-
-  <li>
-    Can mixed layouts with a fixed vertex order be characterized via forbidden patterns (analogously to twists/rainbows for stacks/queues)?
-    <div>
-      See <a href="https://arxiv.org/pdf/2412.12786">[HMP24]</a> for latest on the topic.
-    </div>
-  </li>
-
-  <li>
-    What is the complexity of recognizing mixed (stack+queue) linear layouts?
-    <div>
-      See <a href="https://gd2017.ccis.northeastern.edu/files/session-05/pupyrev-mixed.pdf">[P17]</a>,
-          <a href="https://link.springer.com/chapter/10.1007/978-3-030-35802-0_35">[CKN19]</a>.
-      The question is asked in <a href="https://arxiv.org/pdf/2305.16087">[FKMPR23]</a>. 
-    </div>
-  </li>
-
-</ol>
-
 
 <h3>
   <span id="exttsp">Extended Travelling Salesman Problem</span>
@@ -338,4 +237,3 @@ One theoretical aspect of the problem has been studied in <a href="https://arxiv
 </main>
 </body>
 </html>
-

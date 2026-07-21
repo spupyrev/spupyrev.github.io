@@ -146,3 +146,115 @@ ol.ol-numbered > li::before{
   content: var(--prefix, "Q") counter(q) ". ";
   font-weight: 600;
 }
+
+/* Open problems in linear graph layouts */
+.layout-open .definitions dl{
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) 1fr;
+  gap: .55rem 1rem;
+}
+
+.layout-open .definitions dd{ margin: 0; }
+
+.layout-open .problem{ margin-bottom: 2.25rem; }
+
+.layout-open .problem-heading{
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  margin: 0 0 1rem;
+}
+
+.layout-open .difficulty{
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  min-width: 12rem;
+  color: #6c757d;
+}
+
+.layout-open .difficulty::before{
+  content: "";
+  flex: 1;
+  margin: 0 .55rem .22rem 0;
+  border-bottom: 2px dotted #dee2e6;
+}
+
+.layout-open .difficulty-value{
+  padding: .08rem .42rem;
+  border: 1px solid;
+  border-radius: .25rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.layout-open .difficulty-easy{
+  color: #166534;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.layout-open .difficulty-medium{
+  color: #854d0e;
+  background: #fef9c3;
+  border-color: #fde047;
+}
+
+.layout-open .difficulty-hard{
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.layout-open .question{ margin: .15rem 0 .3rem; }
+.layout-open .label{ font-weight: 600; }
+
+.layout-open .status{
+  color: #6c757d;
+  font-size: .92rem;
+  margin: .35rem 0 0 1rem;
+}
+
+.layout-open .source-list{
+  margin: .25rem 0 .65rem 1rem;
+  padding-left: 1.25rem;
+}
+
+.layout-open .cites{
+  white-space: nowrap;
+  margin-left: .3rem;
+  font-size: .86rem;
+}
+
+.layout-open .cites a{
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.layout-open .refs p{
+  break-inside: avoid;
+  margin: .55rem 0;
+  padding-left: 3.6rem;
+  text-indent: -3.6rem;
+  font-size: .91rem;
+}
+
+.layout-open .refs p:target{ background: #fef3c7; }
+
+@media (max-width: 650px){
+  .layout-open .definitions dl{ display: block; }
+  .layout-open .definitions dd{ margin-bottom: .7rem; }
+  .layout-open .problem-heading{ display: block; }
+  .layout-open .difficulty{
+    margin-top: .3rem;
+    min-width: 0;
+  }
+  .layout-open .difficulty::before{ display: none; }
+}
+
+@media print{
+  .layout-open nav{ display: none; }
+  .layout-open .problem{ break-inside: avoid; }
+}
