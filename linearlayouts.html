@@ -27,7 +27,13 @@
             }
             const parent = child.parentNode;
             const idx = Array.prototype.indexOf.call(parent.children, child) + 1;
-            spans[i].innerHTML = `<a href="#${id}">[${idx}]</a>`;
+            const tooltip = child.textContent.replace(/\s+/g, " ").trim();
+            const link = document.createElement("a");
+            link.href = `#${id}`;
+            link.textContent = `[${idx}]`;
+            link.title = tooltip;
+            link.setAttribute("aria-label", `Reference ${idx}: ${tooltip}`);
+            spans[i].replaceChildren(link);
           }
         }
 
@@ -44,7 +50,7 @@
 
 <div class="p-1 bg-dark text-white text-center" id="naslov">
     <h1>A collection of existing results on stack and queue numbers</h1>
-    <div style="color:rgba(255, 255, 255, 0.8); text-align: right">Last updated: 2026-02-08</div>
+    <div style="color:rgba(255, 255, 255, 0.8); text-align: right">Last updated: 2026-07-21</div>
 </div>
 
 <br/>
@@ -171,7 +177,7 @@ Stack layouts were introduced by <a href="#ref-O73">Ollmann</a> in 1973.
       <td><span>gen-ref-GY19</span></td>
     </tr>
   	<tr>
-  		<td>planar max-degree &ge; 7</td>
+		<td>planar max-degree &Delta;, &Delta;&ge; 7</td>
   		<td>3</td>
   		<td><a href="static/graphs/deg7_non_hamiltonian.dot">[dot]</a> <a href="static/graphs/deg7_non_hamiltonian.png" target="_blank">[img]</a></td>
   		<td>4</td>
@@ -192,32 +198,32 @@ Stack layouts were introduced by <a href="#ref-O73">Ollmann</a> in 1973.
   		<td><span>gen-ref-Y89</span></td>
   	</tr>
     <tr>
-      <td>toroidal (genus 1)</td>
+      <td>orientable genus 1 (toroidal)</td>
       <td>4</td>
       <td><a href="static/graphs/no3stacks.jpg" target="_blank">[img]</a> <span>gen-ref-BKKPRU20</span></td>
       <td>7</td>
       <td><span>gen-ref-E97</span></td>
     </tr>
     <tr>
-      <td>genus g</td>
+      <td>bipartite orientable genus 1 (toroidal)</td>
+      <td>3</td>
+      <td><span>gen-ref-NOO12</span></td>
+      <td>5</td>
+      <td><span>gen-ref-NOO12</span></td>
+    </tr>
+    <tr>
+      <td>orientable genus g</td>
       <td>&#x3A9;(&#8730;g)</td>
       <td><span>gen-ref-HI92</span></td>
       <td>O(&#8730;g)</td>
       <td><span>gen-ref-M94</span></td>
     </tr>
     <tr>
-      <td>projective plane (non-orientable genus 1)</td>
+      <td>non-orientable genus 1 (projective plane)</td>
       <td>4</td>
       <td><a href="static/graphs/no3stacks.jpg" target="_blank">[img]</a> <span>gen-ref-BKKPRU20</span></td>
       <td>6</td>
       <td><span>gen-ref-ONN19</span></td>
-    </tr>
-    <tr>
-      <td>proper minor-closed</td>
-      <td>&#x3A9;(&#8730;g)</td>
-      <td><span>gen-ref-HI92</span></td>
-      <td>open</td>
-      <td><span>gen-ref-B03</span> <span>gen-ref-ONN19</span></td>
     </tr>
     <tr>
       <td>1-planar</td>
@@ -225,6 +231,13 @@ Stack layouts were introduced by <a href="#ref-O73">Ollmann</a> in 1973.
       <td><span>gen-ref-ABK15</span> <span>gen-ref-BKZ15</span></td>
       <td>10</td>
       <td><span>gen-ref-F20</span> <span>gen-ref-F23</span></td>
+    </tr>
+    <tr>
+      <td>optimal 2-planar</td>
+      <td>5</td>
+      <td><span>gen-ref-BK79</span></td>
+      <td>17</td>
+      <td><span>gen-ref-F20</span></td>
     </tr>
     <tr>
       <td>k-planar</td>
@@ -256,24 +269,31 @@ Stack layouts were introduced by <a href="#ref-O73">Ollmann</a> in 1973.
     </tr>
     <tr>
       <td>treewidth k</td>
-      <td>k + 1</td>
+      <td>k + 1 (k &ge; 3)</td>
       <td><span>gen-ref-VDG09</span></td>
-      <td>k + 1</td>
+      <td>k + 1 (k &ge; 3)</td>
       <td><span>gen-ref-GH01</span></td>
     </tr>
     <tr>
+      <td>hypercube Q<sub>n</sub></td>
+      <td>max{n - 1, 1}</td>
+      <td><span>gen-ref-KHT89</span></td>
+      <td>max{n - 1, 1}</td>
+      <td><span>gen-ref-KHT89</span></td>
+    </tr>
+    <tr>
       <td>complete K<sub>n</sub></td>
-      <td>&#x2308;n / 2&#x2309;</td>
+      <td>&#x2308;n / 2&#x2309; (n &ge; 4)</td>
       <td><span>gen-ref-BK79</span></td>
       <td>&#x2308;n / 2&#x2309;</td>
       <td><span>gen-ref-BK79</span></td>
     </tr>
     <tr>
-      <td>complete bipartite K<sub>n,m</sub></td>
-      <td>min(n, m)</td>
-      <td><span>gen-ref-BK79</span> <span>gen-ref-SPE13</span></td>
-      <td>min(n, m)</td>
-      <td><span>gen-ref-BK79</span> <span>gen-ref-ENO97</span></td>
+      <td>complete bipartite K<sub>n,n</sub></td>
+      <td>&#x2308;n / 2&#x2309;</td>
+      <td><span>gen-ref-BK79</span></td>
+      <td>&#x230A;2n / 3&#x230B; + 1</td>
+      <td><span>gen-ref-ENO97</span></td>
     </tr>
   </tbody>    
 </table>
@@ -360,7 +380,7 @@ queue layout of the graph. Queue layouts were defined by <a href="#ref-HR92">Hea
     <td><span>gen-ref-FKMPR23</span></td>
   </tr>
   <tr>
-    <td>planar max-degree &Delta;=3</td>
+    <td>planar max-degree &Delta;&ge;3</td>
     <td>2</td>
     <td>[img]</td>
     <td>O(&Delta;<sup>2</sup>)</td>
@@ -370,20 +390,20 @@ queue layout of the graph. Queue layouts were defined by <a href="#ref-HR92">Hea
     <td>planar</td>
     <td>4</td>
     <td><span>gen-ref-ABGKP18</span></td>
-    <td>42</td>
+    <td>48</td>
     <td><span>gen-ref-DJMMUW19</span> <span>gen-ref-BGR23</span></td>
   </tr>
   <tr>
-    <td>genus g</td>
-    <td>4</td>
-    <td><span>gen-ref-ABGKP18</span></td>
-    <td>O(g)</td>
+    <td>Euler genus g</td>
+    <td>&#x3A9;(&#8730;g)</td>
+    <td><span>gen-ref-DJMMUW19</span></td>
+    <td>4g + 48</td>
     <td><span>gen-ref-DJMMUW19</span></td>
   </tr>
   <tr>
     <td>proper minor-closed</td>
-    <td>4</td>
-    <td><span>gen-ref-ABGKP18</span></td>
+    <td></td>
+    <td></td>
     <td>O(1)</td>
     <td><span>gen-ref-DJMMUW19</span></td>
   </tr>
@@ -398,7 +418,7 @@ queue layout of the graph. Queue layouts were defined by <a href="#ref-HR92">Hea
     <td>k-planar</td>
     <td>&#x3A9;(&#8730; k)</td>
     <td><span>gen-ref-ABGKP18</span></td>
-    <td>O(f(k))</td>
+    <td>2<sup>O(<i>k</i><sup>3</sup>)</sup></td>
     <td><span>gen-ref-DJMMUW19</span> <span>gen-ref-DMW20</span></td>
   </tr>
   <tr>
@@ -424,21 +444,21 @@ queue layout of the graph. Queue layouts were defined by <a href="#ref-HR92">Hea
   </tr>
   <tr>
     <td>treewidth k</td>
-    <td>k + 1</td>
+    <td>k + 1 (k &ge; 2)</td>
     <td><span>gen-ref-W17</span></td>
     <td>2<sup>k</sup> - 1</td>
     <td><span>gen-ref-W17</span></td>
   </tr>
   <tr>
     <td>hypercube Q<sub>n</sub></td>
-    <td> (n-2)/3 </td>
+    <td>(1/2 - o(1))n</td>
     <td><span>gen-ref-GSV12</span></td>
-    <td>n - &#x230A;log(n)&#x230B;</td>
+    <td>n - &#x230A;log<sub>2</sub> n&#x230B;</td>
     <td><span>gen-ref-HR92</span> <span>gen-ref-PCW10</span> <span>gen-ref-GSV12</span></td>
   </tr>
   <tr>
     <td>folded hypercube FQ<sub>n</sub></td>
-    <td> (n-2)/3 </td>
+    <td>(1/2 - o(1))n</td>
     <td><span>gen-ref-GSV12</span></td>
     <td> n </td>
     <td><span>gen-ref-GHY25</span> <span>gen-ref-Pai26</span></td>
@@ -576,6 +596,7 @@ in several previous works studying low-volume three-dimensional graph drawings.
   Outerplanar bipartite graphs have track number 3 (see <a href="static/graphs/bipartite_outerplanar_3tracks.jpg" target="_blank">[img]</a>, <span>gen-ref-FLW06</span>, <span>gen-ref-BDDEW18</span>).
   For Halin graphs, the track number is between 5 and 6 (lower bound witnessed by <a href="static/graphs/halin_5tracks.jpg" target="_blank">[img]</a>; upper bound in <span>gen-ref-BDDEW18</span>).
   For X-trees, the track number is exactly 5 (see <a href="static/graphs/xtree_5tracks.jpg" target="_blank">[img]</a> and <span>gen-ref-P19</span>).
+  Graphs with queue number 1 have track number at most 4 (<span>gen-ref-P19</span>), and this is best possible (<span>gen-ref-GM03</span>).
 </p>
 
 <p class="text-justify">
@@ -584,9 +605,10 @@ in several previous works studying low-volume three-dimensional graph drawings.
   Planar 3-trees have track number between 8 and 25 (<span>gen-ref-P19</span>).
   Planar graphs have track number between 8 and 225 (<span>gen-ref-P19</span>).
   Planar bipartite graphs have track number at least 5 (witnessed by <a href="static/graphs/planar_bipartite_5tracks.dot" target="_blank">[dot]</a>) and at most 225 (<span>gen-ref-P19</span>).
-  For graphs of treewidth <i>k</i>, the track number is at least
+  For graphs of treewidth <i>k</i> &ge; 2, the track number is at least
   1 &frasl; 2 (k + 1)(k + 2) + 1 (<span>gen-ref-DMW05</span>, <span>gen-ref-M20</span>) and at most
   (k + 1)(2<sup>k+1</sup>-2)<sup>k</sup> (<span>gen-ref-W17</span>).
+  More generally, every <i>n</i>-vertex graph with layered <i>&ell;</i>-separators has track number at most 3<i>&ell;</i>&#x2308;log<sub>3/2</sub> <i>n</i>&#x2309; + 3<i>&ell;</i> (<span>gen-ref-D15</span>).
 </p>
 
 <h3>
@@ -597,8 +619,8 @@ in several previous works studying low-volume three-dimensional graph drawings.
   Stack and queue layouts are generalized in <b>mixed linear layouts</b> in which
   every edge is assigned to a stack or to a queue that is defined with respect to a common vertex order (<span>gen-ref-HR92</span>).
   Such a layout is called an s-stack q-queue layout, or an (s,q)-layout , if it utilizes s stacks and q queues. 
-  One reason for studying mixed layouts is that they model the dequeue data structure, as
-  a dequeue may be simulated by two stacks and one queue (<span>gen-ref-DW05</span>, <span>gen-ref-A14</span>).
+  One reason for studying mixed layouts is that they model the deque data structure, as
+  a deque may be simulated by two stacks and one queue (<span>gen-ref-DW05</span>, <span>gen-ref-A14</span>).
 
 <br/><br/>
 
@@ -608,12 +630,15 @@ in several previous works studying low-volume three-dimensional graph drawings.
   In particular, <span>gen-ref-DW05</span> shows that four division vertices per edge of a planar graph
   are sufficient to construct a mixed 1-stack 1-queue. The bound has been improved to one division vertex per edge in <span>gen-ref-P17</span>.
   In the same work, the conjecture has been disproved by presenting a planar graph (of treewidth 3) that does not admit
-  a (1,1)-layout. Subsequently, other papers have followed strengthening the result by showing that not even 
-  series-parallel (<span>gen-ref-ABKM22</span>) or planar bipartite graphs (<span>gen-ref-FKMPR23</span>) admit a mixed 1-stack 1-queue layout.
+  a (1,1)-layout. Subsequently, stronger counterexamples were found in both classes: some series-parallel graphs
+  (<span>gen-ref-ABKM22</span>) and some planar bipartite graphs (<span>gen-ref-FKMPR23</span>) admit no (1,1)-mixed layout.
 
 <br/><br/>
 
   Formally, the mixed page number is introduced in <span>gen-ref-ABGKP22</span>, who study layouts of complete and complete bipartite graphs.
+  For complete graphs, &#x2308;3(<i>n</i>&minus;4)/8&#x2309; &le; mpn(<i>K</i><sub><i>n</i></sub>) &le; 2&#x2308;<i>n</i>/5&#x2309;,
+  and for complete bipartite graphs, &#x2308;<i>n</i>/3&#x2309; &le; mpn(<i>K</i><sub><i>n</i>,<i>n</i></sub>) &le; &#x230A;<i>n</i>/2&#x230B; (<span>gen-ref-ABGKP22</span>).
+  The maximum mixed page number of planar graphs is either 3 or 4 (<span>gen-ref-ABGKP22</span>).
   Further investigations include computational hardness results (<span>gen-ref-CKN19</span>), who show that testing the existence of a 2-stack 1-queue layout is NP-complete. <span>gen-ref-Deb23</span> study mixed layouts of directed acyclic graphs.
   Very recently, <span>gen-ref-KKPU25</span> and <span>gen-ref-HMP25</span> related the queue, stack, and mixed page number to each other.
 </p>
@@ -642,9 +667,9 @@ in several previous works studying low-volume three-dimensional graph drawings.
   (<span>gen-ref-DEHMW22</span>) proved that the stack number is not bounded by the queue number by
   constructing graphs with queue number at most four and unbounded stack number.
   An alternative proof of this result is given in <span>gen-ref-HS23</span>.
-  Stronger separations are known: Leung (<span>gen-ref-Leu23</span>) constructed graphs with queue
-  number three and unbounded stack number, and unbounded stack number also arises in several graph
-  product constructions, including three-dimensional grid-like products
+  A preprint by Leung (<span>gen-ref-Leu23</span>) claims a construction of graphs with queue number
+  three and unbounded stack number. Unbounded stack number also arises in several graph product
+  constructions, including three-dimensional grid-like products
   (<span>gen-ref-EHNMSW24</span>).
 </p>
 
@@ -684,11 +709,11 @@ in several previous works studying low-volume three-dimensional graph drawings.
   triangulations have a constant stack number: (i) maximal
   upward planar 3-trees and (ii) planar triangulations with a bounded (directed) diameter. 
   Later <span>gen-ref-NP21</span> and <span>gen-ref-BLMN22</span> extend the classes of DAGs that have bounded stack number.
-  A sub-linear bound on the stack number of upward planar graphs is known (<span>gen-ref-JMU22a</span>) and a (very large)
-  constant upper bound on the stack number of (non-upward) outerplanar DAGs (<span>gen-ref-JMU22b</span> <span>gen-ref-ABGK25</span>).
-  For the lower bounds, there exist upward outerplanar DAGs with stack number 4, upward planar 3-tree DAGs and 
-  planar posets with stack number 5 (<span>gen-ref-NP21</span>, <span>gen-ref-JMU22a</span>), and
-  (non-upward) 2-tree DAGs with unbounded stack number (<span>gen-ref-JMU22b</span>).
+  Every <i>n</i>-vertex upward-planar DAG has stack number O((<i>n</i> log <i>n</i>)<sup>2/3</sup>), and some upward-planar DAG has stack number 5
+  (<span>gen-ref-JMU22a</span>, <span>gen-ref-NP21</span>).
+  Every outerplanar DAG has stack number at most 1,160, and some outerplanar DAG has stack number 4
+  (<span>gen-ref-JMU22b</span>, <span>gen-ref-ABGK25</span>, <span>gen-ref-NP21</span>).
+  There are also (non-upward) 2-tree DAGs with unbounded stack number (<span>gen-ref-JMU22b</span>).
 
   <br/><br/>
   <b>Queue layouts of DAGs</b> have been first studied by Heath and Pemmaraju (<span>gen-ref-HP99</span>, <span>gen-ref-HPT99</span>).
@@ -699,9 +724,9 @@ in several previous works studying low-volume three-dimensional graph drawings.
   it also shows an &#x3A9;(&#8730;n) lower bound for the class of n-element planar posets.
   Notably, <span>gen-ref-HP97</span> observes that a width-w poset has queue number at most w<sup>2</sup>, while planar width-w posets have
   queue number at most 4w. <span>gen-ref-KMU18</span> improves the upper bound for planar posets to 3w-2 and for general posets to w<sup>2</sup>-w+1.
-  Later <span>gen-ref-ABGKP23</span> reduced the upper bound for general posets to (w-1)<sup>2</sup>+1 and the lower bound to w+1, thus refuting
+  Later <span>gen-ref-ABGKP23</span> reduced the upper bound for general posets to (w-1)<sup>2</sup>+1 and raised the lower bound to w+1, thus refuting
   the conjecture of Heath and Pemmaraju that width-w posets always have queue number w. The conjecture has also been refuted for
-  2-dimensional posets (<span>gen-ref-Pup22</span>) and a width-w posets with w<sup>2</sup>/8 queue number has been presented (<span>gen-ref-FUW21</span>).
+  2-dimensional posets (<span>gen-ref-Pup22</span>) and width-w posets with w<sup>2</sup>/8 queue number have been presented (<span>gen-ref-FUW21</span>).
   <br/>
   By analogy with undirected graphs, <b>track numbers of DAGs</b> can be defined and studied; <span>gen-ref-DW06</span> and <span>gen-ref-GLMW09</span>
   provide several results for track numbers with low-volume three-dimensional upward drawings.
@@ -726,11 +751,11 @@ in several previous works studying low-volume three-dimensional graph drawings.
   <b>Forest stack number.</b> A further restriction is to require each stack/page to induce a forest (interpolating 
   between ordinary stack layouts and matching stack layouts). This variant is explored in the thesis “Forest Stack Layouts” 
   (<span>gen-ref-Sch22</span>). An intriguing (unconfirmed) conjecture is that every graph with stack number s admits
-  a forest stack layout on (s+1) pages.
+  a forest stack layout on (s+1) pages (<span>gen-ref-DW07</span>, <span>gen-ref-Sch22</span>).
 </p>
 
 <p class="text-justify">
-  <b>Local stack/queue numbers.</b> Local variants bound how many stacks/queues each edge participates in, rather than 
+  <b>Local stack/queue numbers.</b> Local variants bound how many stacks/queues contain edges incident with each vertex, rather than
   bounding the total number of pages. Merker and Ueckerdt study the local variants and show strong bounds for graphs 
   of bounded treewidth (<span>gen-ref-MU19</span> <span>gen-ref-MU20</span>). A complementary direction is developed 
   for complete graphs in <span>gen-ref-FMUV21</span>, 
@@ -758,8 +783,21 @@ in several previous works studying low-volume three-dimensional graph drawings.
 <!--h3>
   <span>TODOs</span>
 </h3>
+  Stack and queue layouts are well-studied from a graph-theoretic perspective, but there are prominent open
+  questions concerning the parameterized complexity of computing layouts with the minimum number of pages.
+  Decidiing the existence of a 2-page stack layout for an input graph is NP-hard and the same holds for 1-page
+  queue layouts, hence parameterizing by the number of pages cannot yield tractability. Computing minimum-page
+  stack layouts is known to be fixed-parameter tractable w.r.t. the vertex cover number [1] or, alternatively,
+  the feedback edge number of the input graph G [3]. Computing ℓ-page queue layouts is likewise known to
+  admit a fixed-parameter algorithm w.r.t. the vertex cover number of G [2]. Nevertheless, the parameterized
+  complexity of these two problems w.r.t. several other graph parameters, including the treewidth and treedepth
+  of G, remains open.
+
   FPT:
-    Parameterized algorithms for queue layouts.
+    Parameterized Algorithms for Book Embedding Problems.
+    Parameterized Algorithms for Queue Layouts.
+    A Tight Subexponential-Time Algorithm for Two-Page Book Embedding.
+
 <br/-->
 
 <h4>
@@ -831,7 +869,7 @@ in several previous works studying low-volume three-dimensional graph drawings.
     Algorithmica 85(5):1176-1201, 2023.</li>
   <li id="ref-Deb23">
     D. Haun. Mixed page number of planar directed acyclic graphs.
-    BSs thesis, Karlsruhe Institute of Technology, 2023.</li>
+    Bachelor’s thesis, Karlsruhe Institute of Technology, 2023.</li>
   <li id="ref-Leu23">
     Y. H. A. Leung.
     Graphs with queue number three and unbounded stack number.
@@ -854,13 +892,13 @@ in several previous works studying low-volume three-dimensional graph drawings.
     Combinatorica, 42(2):151–164, 2022.</li>
   <li id="ref-JMU22b">
     P. Jungeblut, L. Merker, and T. Ueckerdt. Directed acyclic outerplanar graphs have constant stack number.
-    Symposium on Foundations of Computer Science, pp 1937-1952, 2023.</li>
+    TheoretiCS, 4, 2025.</li>
   <li id="ref-Pup22">
     S. Pupyrev. Queue layouts of two-dimensional posets.
     International Symposium on Graph Drawing, pp 353-360, 2022.</li>
   <li id="ref-JMU22a">
     P. Jungeblut, L. Merker, and T. Ueckerdt. A sublinear bound on the page number of upward planar graphs.
-    Symposium on Discrete Algorithms, pp 963-978, 2022.</li>
+    SIAM Journal on Discrete Mathematics, 37(4):2312–2331, 2023.</li>
   <li id="ref-BLMN22">
     S. Bhore, G. Da Lozzo, F. Montecchiani, and M. Nöllenburg. On the upward book thickness problem: combinatorial and complexity results.
     European Journal of Combinatorics, 2022.</li>
@@ -893,7 +931,7 @@ in several previous works studying low-volume three-dimensional graph drawings.
     Graph Drawing and Network Visualization (GD), pp 26–39, 2020.</li>  
   <li id="ref-M20">
     L. Merker. Ordered covering numbers.
-    Diss. Karlsruhe Institute of Technology, 2020.</li>
+    Master’s thesis, Karlsruhe Institute of Technology, 2020.</li>
   <li id="ref-F20">
     F. Brandenburg. Book embeddings of k-map graphs.
     arXiv preprint arXiv:2012.06874, 2020.</li>
@@ -921,14 +959,14 @@ in several previous works studying low-volume three-dimensional graph drawings.
     M. Hoffmann and B. Klemz. Triconnected planar graphs of maximum degree five are subhamiltonian.
     European Symposium on Algorithms (ESA), pp 58, 2019.</li>
   <li id="ref-CKN19">
-    P. de Col, F. Klute and M. N{\"o}llenburg. Mixed linear layouts: Complexity, heuristics, and experiments.
+    P. de Col, F. Klute and M. Nöllenburg. Mixed linear layouts: Complexity, heuristics, and experiments.
     Graph Drawing and Network Visualization, pp 460-467, 2019.</li>
   <li id="ref-GY19">
     X. Guan and W. Yang. Embedding planar 5-graphs in three pages.
     Discrete Applied Mathematics, pp 108-121, 2019.</li>
   <li id="ref-DJMMUW19">
     V. Dujmovi&#263;, G. Joret, P. Micek, P. Morin, T. Ueckerdt, D. R. Wood. Planar graphs have bounded queue-number.
-    Symposium on Foundations of Computer Science, pp 862-875, 2019</li>
+    Journal of the ACM, 67(4), Article 22, 2020.</li>
   <li id="ref-DMW19">
     V. Dujmovi&#263;, P. Morin, D. R. Wood. Queue layouts of graphs with bounded degree and bounded genus.
     arXiv preprint arXiv:1901.05594, 2019.</li>
@@ -970,26 +1008,31 @@ in several previous works studying low-volume three-dimensional graph drawings.
     C. Auer. Planar graphs and their duals on cylinder surfaces. PhD thesis, Universität Passau, 2014.</li>
   <li id="ref-FFR13">    
     F. Frati, R. Fulek, A.J. Ruiz-Vargas. On the page number of upward planar directed acyclic graphs. Journal of Graph Algorithms and Applications, 17(3):221–244, 2013.</li>
-  <li id="ref-SPE13">    
-    K. Sperfeld. On the page number of complete odd-partite graphs. Discrete Mathematics, 313(17):1689–1696, 2013.</li>
   <li id="ref-GSV12">
     P. Gregor, R. Škrekovski, and V. Vukašinović.
     Queue Layouts of Hypercubes.
     SIAM Journal on Discrete Mathematics, 26(1):77–88, 2012.</li>
+  <li id="ref-NOO12">
+    A. Nakamoto, K. Ota, and K. Ozeki.
+    Book embedding of toroidal bipartite graphs.
+    SIAM Journal on Discrete Mathematics, 26(2):661–669, 2012.</li>
   <li id="ref-PCW10">
     Kung-Jui Pai, Jou-Ming Chang, and Yue-Li Wang.
     A new upper bound on the queuenumber of hypercubes.
     Discrete Mathematics, 310(4):935–939, 2010.</li>
   <li id="ref-VDG09">
-    J. Vandenbussche, W. B. Douglas and Y. Gexin. On the pagenumber of k-trees. SIAM Journal on Discrete Mathematics 23.3: 1455-1464, 2009.</li>
+    J. Vandenbussche, D. B. West, and G. Yu. On the pagenumber of k-trees. SIAM Journal on Discrete Mathematics 23.3: 1455-1464, 2009.</li>
   <li id="ref-GLMW09">
     E. Di Giacomo, and G. Liotta, H. Meijer, and S. Wismath. Volume requirements of 3D upward drawings.
     Discrete Mathematics 309(7): 1824-1837, 2009.</li>
   <li id="ref-MS09">
     T. Mchedlidze and A. Symvonis. Crossing-free acyclic Hamiltonian path completion for planar st-digraphs. Algorithms and Computation, pp 882-891, 2009.</li>
+  <li id="ref-DW07">
+    V. Dujmovi&#263; and D. R. Wood. Graph treewidth and geometric thickness parameters.
+    Discrete &amp; Computational Geometry, 37:641–670, 2007.</li>
   <li id="ref-FLW06">
     S. Felsner, G. Liotta, and S. Wismath. Straight-line drawings on restricted integer grids in two and three dimensions. 
-    Graph Algorithms and Applications 4, 4:363-398, 2006.</li>
+    Journal of Graph Algorithms and Applications, 7(4):363-398, 2003.</li>
   <li id="ref-DW06">
     V. Dujmovi&#263; and D. R. Wood. Upward three-dimensional grid drawings of graphs. Order 23(1): 1-20, 2006.</li>
   <li id="ref-DMW05">
@@ -1000,9 +1043,9 @@ in several previous works studying low-volume three-dimensional graph drawings.
   <li id="ref-AL05">
     M. Alhashem. The book embeddings of ordered sets. MSc thesis, University of Ottawa, 2005.</li>
   <li id="ref-DPW04">
-    V. Dujmovi&#263;, A. P&oacute;r, and D. R. Wood. Track layouts of graphs. Discrete Mathematics & Theoretical Computer Science, 6(2):497-522, 2004.</li>
+    V. Dujmovi&#263;, A. P&oacute;r, and D. R. Wood. Track layouts of graphs. Discrete Mathematics &amp; Theoretical Computer Science, 6(2):497-522, 2004.</li>
   <li id="ref-DW04">
-    V. Dujmovi&#263; and D. R. Wood. On linear layouts of graphs. Discrete Mathematics & Theoretical Computer Science, 6(2):339-358, 2004.</li>
+    V. Dujmovi&#263; and D. R. Wood. On linear layouts of graphs. Discrete Mathematics &amp; Theoretical Computer Science, 6(2):339-358, 2004.</li>
   <li id="ref-B03">
     R. Blankenship. Book embeddings of graphs. PhD thesis, Louisiana State University, 2003.</li>
   <li id="ref-GM03">
@@ -1034,7 +1077,7 @@ in several previous works studying low-volume three-dimensional graph drawings.
     J. L. Ganley. Stack and queue layouts of Halin graphs. manuscript, 1995.</li>
   <li id="ref-FMP95">
     H. De Fraysseix, P. O. De Mendez, and J. Pach. A left-first search algorithm for planar graphs. 
-    Discrete & Computational Geometry, 13(3-4):459-468, 1995.</li>
+    Discrete &amp; Computational Geometry, 13(3-4):459-468, 1995.</li>
   <li id="ref-RM95">
     S. Rengarajan and C. V. Madhavan. Stack and queue number of 2-trees. In International Computing and Combinatorics Conference, 
     pages 203-212. Springer, 1995.</li>
@@ -1051,6 +1094,9 @@ in several previous works studying low-volume three-dimensional graph drawings.
     L. S. Heath and A. L. Rosenberg. Laying out graphs using queues. SIAM Journal on Computing, 21(5):927-958, 1992.</li>
   <li id="ref-Y89">
     M. Yannakakis. Embedding planar graphs in four pages. Journal of Computer and System Sciences, 38(1):36-67, 1989.</li>
+  <li id="ref-KHT89">
+    M. Konoe, K. Hagihara, and N. Tokura. Page-number of hypercubes and cube-connected cycles.
+    Systems and Computers in Japan, 20(4):34–47, 1989.</li>
   <li id="ref-H84">
     L. Heath. Embedding planar graphs in seven pages. In 25th Annual Symposium on Foundations of Computer Science, pages 74-83. IEEE, 1984.</li>
   <li id="ref-BK79">
