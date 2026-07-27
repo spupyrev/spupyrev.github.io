@@ -752,15 +752,15 @@
     <p>A <strong>deque page</strong> permits edges handled at either end of a double-ended queue; a <strong>rique page</strong> is its restricted-input variant, and the minimum number of rique pages is the <strong>rique number</strong> riq(<em>G</em>). A <strong>priority-queue layout</strong> of an edge-weighted graph ⟨<em>G</em>,<em>w</em>⟩ orders its vertices and partitions its edges into pages: scanning the vertices from left to right, each edge is inserted at its left endpoint and extracted at its right endpoint, when it must have minimum weight among the active edges on its page. The <strong>weighted priority-queue number</strong> pqn(<em>G</em>,<em>w</em>) is the minimum number of pages in such a layout. The <strong>universal priority-queue number</strong> pqn(<em>G</em>) is the least <em>k</em> such that pqn(<em>G</em>,<em>w</em>)≤<em>k</em> for every edge weighting <em>w</em> of <em>G</em>. A <em>d</em>-<strong>defective</strong> stack or queue page permits its crossing or nesting conflict graph to have maximum degree at most <em>d</em>; ordinary pages are the case <em>d</em>=0.</p>
 
     <article class="problem" id="rique-number-of-complete-graphs"><p class="problem-heading"><strong>RIQUE NUMBER OF COMPLETE GRAPHS</strong><span class="difficulty"><span class="difficulty-value difficulty-easy">ESTIMATED DIFFICULTY: EASY</span></span></p>
-      <p class="question"><strong>Problem.</strong> Prove or disprove that riq(<em>K</em><sub><em>n</em></sub>)=⌊(<em>n</em>−1)/3⌋ for every <em>n</em>≥4.</p>
+      <p class="question"><strong>Problem.</strong> Determine riq(<em>K</em><sub><em>n</em></sub>).</p>
       <p class="status"><strong>Asked in:</strong></p>
       <ul class="status source-list">
         <li>Bekos, Felsner, Kindermann, Kobourov, Kratochvíl, and Rutter, <a href="https://doi.org/10.1007/978-3-031-22203-0_27">The Rique-Number of Graphs</a> (GD 2022, Section 6, item (ii)).</li>
         <li>Bekos, Kaufmann, Pavlidi, and Rieger, <a href="https://wadscccg2023.encs.concordia.ca/assets/pdf/CCCG/10.pdf">On the Deque and Rique Numbers of Complete and Complete Bipartite Graphs</a> (CCCG 2023, concluding discussion).</li>
       </ul>
       <p><span class="label">Comments:</span></p><ul>
-        <li>For <em>n</em>≥4, (1−1/√2)(<em>n</em>−2)≤riq(<em>K</em><sub><em>n</em></sub>)≤⌊(<em>n</em>−1)/3⌋.</li>
-        <li>The conjectured exact value has been verified computationally for 4≤<em>n</em>≤30.</li>
+        <li>For <em>n</em>≥4, (1−1/√2)(<em>n</em>−2)≤riq(<em>K</em><sub><em>n</em></sub>)≤⌈<em>n</em>/3⌉.</li>
+        <li>BKXR23 later claimed riq(<em>K</em><sub><em>n</em></sub>)≤⌊(<em>n</em>−1)/3⌋ and conjectured equality. This is false: riq(<em>K</em><sub>5</sub>)=2, whereas ⌊4/3⌋=1.</li>
         <li>For comparison, deque-number(<em>K</em><sub><em>n</em></sub>)=⌈<em>n</em>/4⌉; the one-sided input restriction prevents transferring this formula to riques.</li>
       </ul>
     </article>
