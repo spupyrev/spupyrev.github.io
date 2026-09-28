@@ -50,7 +50,7 @@
 
 <div class="p-1 bg-dark text-white text-center" id="naslov">
     <h1>A collection of existing results on stack and queue numbers</h1>
-    <div style="color:rgba(255, 255, 255, 0.8); text-align: right">Last updated: 2026-07-21</div>
+    <div style="color:rgba(255, 255, 255, 0.8); text-align: right">Last updated: 2026-09-28</div>
 </div>
 
 <br/>
@@ -214,6 +214,13 @@ Stack layouts were introduced by <a href="#ref-O73">Ollmann</a> in 1973.
       <td><span>gen-ref-NOO12</span></td>
       <td>5</td>
       <td><span>gen-ref-NOO12</span></td>
+    </tr>
+    <tr>
+      <td>toroidal grid C<sub>m</sub> &square; C<sub>n</sub> (m,n &ge; 3)</td>
+      <td>3</td>
+      <td><span>gen-ref-GHY26</span></td>
+      <td>3</td>
+      <td><span>gen-ref-GHY26</span></td>
     </tr>
     <tr>
       <td>orientable genus g</td>
@@ -395,7 +402,7 @@ queue layout of the graph. Queue layouts were defined by <a href="#ref-HR92">Hea
     <td>4</td>
     <td><span>gen-ref-ABGKP18</span></td>
     <td>48</td>
-    <td><span>gen-ref-DJMMUW19</span> <span>gen-ref-BGR23</span></td>
+    <td><span>gen-ref-DJMMUW19</span> <span>gen-ref-BGR23</span> <span>gen-ref-Pup26</span></td>
   </tr>
   <tr>
     <td>Euler genus g</td>
@@ -718,6 +725,9 @@ in several previous works studying low-volume three-dimensional graph drawings.
   Every outerplanar DAG has stack number at most 1,160, and some outerplanar DAG has stack number 4
   (<span>gen-ref-JMU22b</span>, <span>gen-ref-ABGK25</span>, <span>gen-ref-NP21</span>).
   There are also (non-upward) 2-tree DAGs with unbounded stack number (<span>gen-ref-JMU22b</span>).
+  In a <b>partitioned upward stack layout</b>, each edge's stack is prescribed in advance.
+  Testing whether such a layout exists with two stacks is NP-complete. With a prescribed planar embedding,
+  the embedding-preserving case can be tested in O(n log<sup>3</sup> n) time (<span>gen-ref-DFR26</span>).
 
   <br/><br/>
   <b>Queue layouts of DAGs</b> have been first studied by Heath and Pemmaraju (<span>gen-ref-HP99</span>, <span>gen-ref-HPT99</span>).
@@ -778,9 +788,16 @@ in several previous works studying low-volume three-dimensional graph drawings.
 </p>
 
 <p class="text-justify">
-  <b>Defective linear layouts.</b> Defective variants allow a controlled number of forbidden configurations per page 
-  (analogous in spirit to defective colorings). Bekos et&nbsp;al. introduce and study defective linear layouts in 
-  <span>gen-ref-BBGD0PTW25</span>.
+  <b>Weighted book thickness.</b> This variant minimizes the average page index of an edge, rather than
+  the number of pages used. An embedding optimal for the weighted objective can require more pages
+  than the classical book thickness, even for a 2-tree (<span>gen-ref-FHKPWZ26</span>).
+</p>
+
+<p class="text-justify">
+  <b>Defective linear layouts.</b> In a k-defective stack or queue, each edge may cross or nest,
+  respectively, at most k other edges on its page. Bekos et&nbsp;al. study these variants in terms
+  of density, layout bounds, and recognition. Every planar graph has a 1-defective 33-queue layout,
+  and outer 1-planar graphs have 1-defective queue number 2 (<span>gen-ref-BBDDGPTW26</span>).
 </p>
 
 
@@ -816,6 +833,26 @@ in several previous works studying low-volume three-dimensional graph drawings.
     K. J. Pai.
     An improved upper bound on the queue number of the folded hypercube.
     Discrete Applied Mathematics, 381:232–236, 2026.</li>
+  <li id="ref-Pup26">
+    S. Pupyrev.
+    <a href="https://arxiv.org/abs/2608.05508">A gap in the 42-queue layout algorithm for planar graphs</a>.
+    arXiv preprint arXiv:2608.05508, 2026.</li>
+  <li id="ref-GHY26">
+    X. Geng, Y. Hao, and W. Yang.
+    <a href="https://doi.org/10.1016/j.dam.2026.02.022">On the stack layouts of toroidal grids</a>.
+    Discrete Applied Mathematics, 385:253–257, 2026.</li>
+  <li id="ref-DFR26">
+    G. Da Lozzo, F. Frati, and I. Rutter.
+    <a href="https://doi.org/10.4230/LIPIcs.SoCG.2026.36">Upward book embeddings of partitioned digraphs</a>.
+    SoCG, LIPIcs 367, 36:1–36:18, 2026.</li>
+  <li id="ref-FHKPWZ26">
+    H. Förster, M. Hoffmann, S. Kobourov, M. E. Pavlidi, A. Weinberger, and J. Zink.
+    <a href="https://arxiv.org/abs/2607.24375">Weighted book thickness</a>.
+    arXiv preprint arXiv:2607.24375, 2026.</li>
+  <li id="ref-BBDDGPTW26">
+    M. A. Bekos, C. Binucci, E. Di Giacomo, W. Didimo, L. Grilli, M. E. Pavlidi, A. Tappini, and A. Weinberger.
+    <a href="https://arxiv.org/abs/2607.19968">Stack and queue layouts with defects</a>.
+    arXiv preprint arXiv:2607.19968, 2026.</li>
   <li id="ref-HMP25">
     D. Haun, L. Merker, S. Pupyrev.
     Forbidden patterns in mixed linear layouts.
@@ -828,10 +865,6 @@ in several previous works studying low-volume three-dimensional graph drawings.
     J. Alam, M. A. Bekos, M. Gronemann, M. Kaufmann.
     The page number of monotone directed acyclic outerplanar graphs is four or five.
     Graph Drawing and Network Visualization (GD), pp 9:1–9:17, 2025.</li>    
-  <li id="ref-BBGD0PTW25">
-    M. A. Bekos, C. Binucci, E. Di Giacomo, W. Didimo, L. Grilli, M. E. Pavlidi, A. Tappini, and A. Weinberger.
-    Defective linear layouts of graphs (Poster Abstract).
-    Graph Drawing and Network Visualization (GD), 49:1–49:4, 2025.</li>    
   <li id="ref-DDFUZ25">
     E. Di Giacomo, W. Didimo, H. Förster, T. Ueckerdt, J. Zink.
     Linear layouts of graphs with priority queues.
